@@ -1,0 +1,1813 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#101b33">
+    <title>SkillSync — Complete Recruitment SaaS Demo</title>
+    <style>
+        :root {
+            --nav: #14223b;
+            --nav2: #213553;
+            --ink: #15243c;
+            --muted: #73819a;
+            --line: #e5eaf2;
+            --bg: #f5f7fb;
+            --white: #fff;
+            --blue: #5155db;
+            --blue2: #eef0ff;
+            --green: #11876f;
+            --orange: #c88622;
+            --red: #d34d60;
+            --shadow: 0 9px 30px rgba(22, 43, 73, .05);
+            --rad: 17px
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 14px/1.55 Inter, 'Segoe UI', Arial, sans-serif
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: .55
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid #a4a4fc;
+            outline-offset: 2px
+        }
+
+        input,
+        select,
+        textarea {
+            min-width: 0;
+            color: var(--ink)
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0
+        }
+
+        h1,
+        h2,
+        h3 {
+            letter-spacing: -.5px
+        }
+
+        a {
+            color: var(--blue)
+        }
+
+        svg {
+            vertical-align: middle;
+            flex-shrink: 0
+        }
+
+        small {
+            font-size: 11px
+        }
+
+        #root {
+            min-height: 100vh
+        }
+
+        .btn {
+            border: 1px solid var(--line);
+            background: white;
+            color: #44546d;
+            border-radius: 10px;
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 12px;
+            min-height: 39px;
+            padding: 10px 14px;
+            transition: .15s;
+            white-space: nowrap
+        }
+
+        .btn svg {
+            width: 16px;
+            height: 16px
+        }
+
+        .btn:hover {
+            border-color: #b9bdf4;
+            background: #f8f8ff
+        }
+
+        .btn.primary {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #fff
+        }
+
+        .btn.primary:hover {
+            background: #4045c9
+        }
+
+        .btn.soft {
+            background: var(--blue2);
+            border-color: #e4e8ff;
+            color: var(--blue)
+        }
+
+        .btn.danger {
+            background: #fff2f4;
+            border-color: #fbd9dd;
+            color: var(--red)
+        }
+
+        .btn.dark {
+            background: var(--nav);
+            color: white;
+            border-color: var(--nav)
+        }
+
+        .btn.sm {
+            min-height: 31px;
+            padding: 6px 10px;
+            font-size: 11px
+        }
+
+        .btn.fill {
+            width: 100%
+        }
+
+        .btn.icononly {
+            width: 38px;
+            height: 38px;
+            padding: 0
+        }
+
+        .brand {
+            display: flex;
+            gap: 11px;
+            align-items: center;
+            font-weight: 850;
+            font-size: 22px;
+            letter-spacing: -.8px
+        }
+
+        .brandmark {
+            display: grid;
+            place-items: center;
+            height: 39px;
+            width: 39px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #7c77f5, #414fd8);
+            color: #fff;
+            box-shadow: 0 8px 19px #5155dd34
+        }
+
+        .brandmark svg {
+            width: 23px;
+            height: 23px
+        }
+
+        .brand small {
+            font-size: 10px;
+            font-weight: 600;
+            display: block;
+            letter-spacing: 1.35px;
+            margin-top: -5px;
+            color: #8395b2
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .pill {
+            display: inline-flex;
+            gap: 6px;
+            align-items: center;
+            padding: 5px 10px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 740;
+            background: #eef1f8;
+            color: #64738f;
+            line-height: 1.5
+        }
+
+        .pill.green {
+            background: #e7f7f0;
+            color: #138567
+        }
+
+        .pill.red {
+            background: #fff0f1;
+            color: #c64e5d
+        }
+
+        .pill.orange {
+            background: #fff3dd;
+            color: #af761f
+        }
+
+        .pill.blue {
+            background: #edf1ff;
+            color: #5957c7
+        }
+
+        .pill:before {
+            content: "";
+            height: 6px;
+            width: 6px;
+            border-radius: 50%;
+            background: currentColor
+        }
+
+        .eyebrow {
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            font-size: 10px;
+            color: #909bb0;
+            font-weight: 800
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: var(--rad);
+            box-shadow: var(--shadow);
+            min-width: 0
+        }
+
+        .pad {
+            padding: 22px
+        }
+
+        .grow {
+            flex: 1
+        }
+
+        .hint {
+            color: #8c99ad;
+            font-size: 11px;
+            line-height: 1.7
+        }
+
+        .empty {
+            padding: 40px 25px;
+            text-align: center;
+            color: #8491a8
+        }
+
+        .empty svg {
+            width: 36px;
+            height: 36px;
+            color: #9ba4bb
+        }
+
+        .empty h3 {
+            color: var(--ink);
+            margin: 12px 0 5px
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 20px
+        }
+
+        .kpi {
+            padding: 20px;
+            min-height: 142px
+        }
+
+        .kpi .ic {
+            height: 37px;
+            width: 37px;
+            border-radius: 11px;
+            background: #eff0ff;
+            color: var(--blue);
+            display: grid;
+            place-items: center;
+            margin-bottom: 12px
+        }
+
+        .kpi .ic.green {
+            background: #e3f8f0;
+            color: var(--green)
+        }
+
+        .kpi .ic.orange {
+            background: #fff2e0;
+            color: var(--orange)
+        }
+
+        .kpi .ic.blue {
+            background: #eaf4fd;
+            color: #2888c1
+        }
+
+        .kpi strong {
+            font-size: 28px;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            display: block
+        }
+
+        .kpi span {
+            font-size: 12px;
+            color: #77859b;
+            display: block;
+            margin-top: 8px
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+            gap: 18px
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px
+        }
+
+        .three {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px
+        }
+
+        .cardtitle {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 22px 12px
+        }
+
+        .cardtitle h3 {
+            font-size: 15px;
+            margin: 0
+        }
+
+        .cardtitle small {
+            color: #97a1b3
+        }
+
+        .tablewrap {
+            width: 100%;
+            overflow: auto
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 610px
+        }
+
+        .table th {
+            text-align: left;
+            background: #fbfcfe;
+            color: #94a0b2;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            font-weight: 750;
+            padding: 14px 17px;
+            border-block: 1px solid #edf0f5
+        }
+
+        .table td {
+            padding: 14px 17px;
+            border-bottom: 1px solid #f0f2f7;
+            color: #56647d;
+            font-size: 12px
+        }
+
+        .table tr:last-child td {
+            border-bottom: 0
+        }
+
+        .table tbody tr:hover {
+            background: #fafbff
+        }
+
+        .table strong {
+            color: #23314b
+        }
+
+        .table .sub {
+            display: block;
+            font-size: 10px;
+            color: #9da9bb;
+            margin-top: 3px
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #6459d4, #a5a4ff);
+            display: inline-grid;
+            place-items: center;
+            color: white;
+            font-size: 12px;
+            font-weight: 800;
+            flex-shrink: 0
+        }
+
+        .avatar.c {
+            background: #e7eaff;
+            color: #5b59bc
+        }
+
+        .who {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .who strong {
+            font-size: 12px
+        }
+
+        .who small {
+            display: block;
+            color: #9da7ba
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px
+        }
+
+        .chip {
+            background: #f1f4fb;
+            border: 1px solid #e8ecf5;
+            color: #66738b;
+            font-weight: 650;
+            padding: 4px 8px;
+            border-radius: 7px;
+            font-size: 10px
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 11px
+        }
+
+        .between {
+            justify-content: space-between
+        }
+
+        .wrap {
+            flex-wrap: wrap
+        }
+
+        .foot {
+            font-size: 11px;
+            color: #8a97ab;
+            margin-top: 17px;
+            line-height: 1.75
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            min-width: 0
+        }
+
+        .field label {
+            font-size: 11px;
+            font-weight: 780;
+            color: #56657d
+        }
+
+        .field input,
+        .field select,
+        .field textarea,
+        .searchfield {
+            width: 100%;
+            min-height: 41px;
+            padding: 10px 11px;
+            background: #fff;
+            border: 1px solid #dde5ef;
+            border-radius: 9px;
+            color: var(--ink);
+            outline-color: #909bff
+        }
+
+        .field textarea {
+            resize: vertical;
+            min-height: 82px
+        }
+
+        .field input[type=file] {
+            padding: 9px;
+            background: #f8fafe
+        }
+
+        .field .fieldhint {
+            font-size: 10px;
+            color: #98a4b5
+        }
+
+        .formgrid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px
+        }
+
+        .full {
+            grid-column: 1/-1
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 17px;
+            flex-wrap: wrap
+        }
+
+        .toolbar>* {
+            min-width: 0
+        }
+
+        .toolbar .searchfield {
+            max-width: 360px;
+            flex: 1 1 210px
+        }
+
+        .toolbar select {
+            border: 1px solid #dde5ef;
+            border-radius: 9px;
+            background: #fff;
+            padding: 10px 9px;
+            min-height: 41px;
+            font-size: 12px
+        }
+
+        .headline {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 23px
+        }
+
+        .headline h1 {
+            font-size: 28px;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            margin: 4px 0 7px
+        }
+
+        .headline p {
+            color: #8a96aa;
+            margin: 0;
+            font-size: 12px
+        }
+
+        .headline .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end
+        }
+
+        .app {
+            display: flex;
+            min-height: 100vh
+        }
+
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 246px;
+            background: var(--nav);
+            color: #c9d7e8;
+            display: flex;
+            flex-direction: column;
+            padding: 24px 13px 17px;
+            overflow-y: auto;
+            z-index: 35
+        }
+
+        .sidebar .brand {
+            padding: 0 10px 24px;
+            color: #fff
+        }
+
+        .navcaption {
+            color: #7388aa;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            font-size: 10px;
+            text-transform: uppercase;
+            padding: 15px 13px 8px
+        }
+
+        .navitem {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: transparent;
+            color: #aebed6;
+            border: 0;
+            border-radius: 10px;
+            padding: 11px 12px;
+            text-align: left;
+            margin: 2px 0;
+            font-weight: 650;
+            font-size: 12px
+        }
+
+        .navitem svg {
+            width: 18px;
+            height: 18px
+        }
+
+        .navitem.active,
+        .navitem:hover {
+            background: #2b3b5a;
+            color: #fff
+        }
+
+        .navitem.active {
+            box-shadow: inset 3px 0 #9b9dff
+        }
+
+        .navcount {
+            margin-left: auto;
+            background: #344968;
+            border-radius: 15px;
+            padding: 2px 7px;
+            font-size: 10px
+        }
+
+        .sidebottom {
+            margin-top: auto;
+            border-top: 1px solid #2b3c57;
+            padding: 15px 8px 4px
+        }
+
+        .sidebottom .pill {
+            background: #293d5e;
+            color: #d6dcff;
+            margin: 0 0 9px
+        }
+
+        .sidebottom button {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1b2c48;
+            border: 1px solid #344765;
+            color: #dfe6f6;
+            border-radius: 10px;
+            padding: 11px 13px;
+            text-align: left
+        }
+
+        .sidebottom .foot {
+            color: #8193b0;
+            text-align: center;
+            margin-top: 10px
+        }
+
+        .workspace {
+            margin-left: 246px;
+            min-width: 0;
+            width: calc(100% - 246px)
+        }
+
+        .topbar {
+            height: 72px;
+            border-bottom: 1px solid var(--line);
+            background: #ffffffef;
+            backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 31px;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            gap: 20px
+        }
+
+        .topbar .path {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-size: 12px;
+            color: #909bb0
+        }
+
+        .topbar .path strong {
+            font-weight: 700;
+            color: #34425b
+        }
+
+        .topbar .right {
+            display: flex;
+            align-items: center;
+            gap: 15px
+        }
+
+        .topbar .pill {
+            background: #f4f3ff;
+            color: #5b60c6
+        }
+
+        .main {
+            padding: 28px 31px 56px;
+            max-width: 1580px;
+            margin: auto
+        }
+
+        .mobilemenu {
+            display: none
+        }
+
+        .badge-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+            background: #eef0ff;
+            color: var(--blue);
+            display: grid;
+            place-items: center
+        }
+
+        .line {
+            height: 1px;
+            background: #edf0f5;
+            margin: 18px 0
+        }
+
+        .jobgrid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px
+        }
+
+        .jobcard {
+            padding: 21px;
+            display: flex;
+            flex-direction: column;
+            gap: 13px
+        }
+
+        .jobcard h3 {
+            font-size: 17px;
+            margin: 0
+        }
+
+        .jobcard p {
+            margin: 0;
+            color: #8997ad;
+            font-size: 11px
+        }
+
+        .jobmeta {
+            display: flex;
+            gap: 13px;
+            flex-wrap: wrap;
+            color: #7b899f;
+            font-size: 11px
+        }
+
+        .jobcard .bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 9px;
+            padding-top: 12px;
+            margin-top: auto;
+            border-top: 1px solid #eef1f6
+        }
+
+        .jobcard .bottom strong {
+            font-size: 13px
+        }
+
+        .bar {
+            height: 9px;
+            background: #edf0f8;
+            border-radius: 15px;
+            overflow: hidden
+        }
+
+        .bar span {
+            height: 100%;
+            display: block;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #6c69ef, #5155d9)
+        }
+
+        .progress {
+            display: flex;
+            gap: 5px;
+            margin: 13px 0
+        }
+
+        .progress span {
+            height: 6px;
+            flex: 1;
+            border-radius: 7px;
+            background: #e6eaf2
+        }
+
+        .progress span.done {
+            background: #696be4
+        }
+
+        .kanban {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(210px, 1fr));
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 16px
+        }
+
+        .kanstage {
+            background: #f0f3f9;
+            border: 1px solid #e6eaf1;
+            border-radius: 14px;
+            padding: 10px;
+            min-height: 290px
+        }
+
+        .kanstage.over {
+            outline: 2px dashed #8587ee;
+            outline-offset: -2px
+        }
+
+        .kanhead {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 6px 14px;
+            font-weight: 800;
+            font-size: 12px
+        }
+
+        .kancard {
+            border-radius: 10px;
+            padding: 13px;
+            background: #fff;
+            border: 1px solid #e1e7f0;
+            box-shadow: 0 3px 10px #182c4b0a;
+            margin-bottom: 9px;
+            cursor: grab
+        }
+
+        .kancard:hover {
+            border-color: #bcc4ef
+        }
+
+        .kancard p {
+            font-size: 11px;
+            color: #8794a7;
+            margin: 7px 0 9px
+        }
+
+        .kanempty {
+            font-size: 11px;
+            color: #a2adbf;
+            padding: 15px 10px;
+            text-align: center
+        }
+
+        .statusstep {
+            font-size: 11px;
+            color: #a0adbf
+        }
+
+        .matchgrid {
+            display: grid;
+            grid-template-columns: minmax(270px, 1fr) minmax(300px, 1.18fr);
+            gap: 18px
+        }
+
+        .matchitem {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px 18px;
+            border-top: 1px solid #f1f3f7;
+            cursor: pointer
+        }
+
+        .matchitem:hover,
+        .matchitem.selected {
+            background: #f7f8ff
+        }
+
+        .matchitem .score {
+            font-size: 20px;
+            font-weight: 800;
+            margin-left: auto;
+            color: #4f56c5
+        }
+
+        .weights {
+            display: grid;
+            gap: 12px
+        }
+
+        .weights label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #6c7890
+        }
+
+        .weights input {
+            width: 100%;
+            accent-color: var(--blue)
+        }
+
+        .alert {
+            background: #f0f3ff;
+            border: 1px solid #e0e5ff;
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: #616a9d;
+            font-size: 12px;
+            line-height: 1.6
+        }
+
+        .banner {
+            border-radius: 19px;
+            padding: 26px 30px;
+            background: linear-gradient(125deg, #353d94, #665de6);
+            color: #fff;
+            margin-bottom: 23px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            overflow: hidden
+        }
+
+        .banner h2 {
+            font-size: 25px;
+            margin: 9px 0
+        }
+
+        .banner p {
+            color: #e8e7ff;
+            margin: 0;
+            max-width: 580px;
+            font-size: 12px
+        }
+
+        .bannericon {
+            height: 95px;
+            width: 95px;
+            border-radius: 27px;
+            background: #ffffff1a;
+            display: grid;
+            place-items: center;
+            transform: rotate(-12deg)
+        }
+
+        .bannericon svg {
+            width: 44px;
+            height: 44px
+        }
+
+        .banner .pill {
+            background: #ffffff21;
+            color: #fff
+        }
+
+        .profilegrid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px
+        }
+
+        .info {
+            border: 1px solid #e9edf3;
+            border-radius: 11px;
+            padding: 13px 15px
+        }
+
+        .info small {
+            display: block;
+            font-size: 10px;
+            color: #97a3b5
+        }
+
+        .info strong {
+            display: block;
+            margin-top: 5px;
+            font-size: 12px;
+            overflow-wrap: anywhere
+        }
+
+        .authpage {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: minmax(360px, 1.03fr) minmax(430px, .97fr);
+            background: white
+        }
+
+        .authleft {
+            background: radial-gradient(circle at 95% 20%, #465bb9 0, transparent 40%), linear-gradient(135deg, #111f3e, #1e315b 62%, #30458b);
+            color: #fff;
+            padding: 38px max(38px, 7vw);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden
+        }
+
+        .authleft .brand small {
+            color: #b4bfde
+        }
+
+        .authcontent {
+            margin: auto 0;
+            position: relative;
+            z-index: 1;
+            max-width: 570px
+        }
+
+        .authcontent h1 {
+            font-size: clamp(33px, 4.2vw, 55px);
+            line-height: 1.12;
+            margin: 19px 0;
+            letter-spacing: -1.7px
+        }
+
+        .authcontent h1 em {
+            font-style: normal;
+            color: #aab4ff
+        }
+
+        .authcontent p {
+            font-size: 14px;
+            color: #b7c7df;
+            line-height: 1.9;
+            max-width: 475px
+        }
+
+        .authart {
+            border: 1px solid #8d9ce63a;
+            border-radius: 19px;
+            padding: 19px;
+            margin-top: 32px;
+            background: #ffffff11;
+            backdrop-filter: blur(10px);
+            max-width: 480px
+        }
+
+        .authart .stat {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px;
+            background: #ffffff13;
+            border-radius: 12px;
+            margin-top: 10px;
+            font-size: 12px
+        }
+
+        .authright {
+            padding: 38px clamp(25px, 6vw, 95px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center
+        }
+
+        .authbox {
+            max-width: 485px;
+            width: 100%;
+            margin: auto
+        }
+
+        .authbox h2 {
+            font-size: 28px;
+            margin: 0 0 7px
+        }
+
+        .authbox>p {
+            color: #8795ab;
+            font-size: 12px;
+            margin-bottom: 22px
+        }
+
+        .tabs {
+            display: flex;
+            border: 1px solid #e6eaf1;
+            background: #f7f8fb;
+            border-radius: 11px;
+            padding: 4px;
+            margin: 16px 0 24px;
+            gap: 4px
+        }
+
+        .tabs button {
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            padding: 10px;
+            flex: 1;
+            font-size: 12px;
+            font-weight: 740;
+            color: #8794a8
+        }
+
+        .tabs button.active {
+            background: #fff;
+            color: var(--blue);
+            box-shadow: 0 2px 9px #17284415
+        }
+
+        .authform {
+            display: grid;
+            gap: 15px
+        }
+
+        .authform .field input {
+            min-height: 45px
+        }
+
+        .demoaccounts {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #edf0f5
+        }
+
+        .demoaccounts h3 {
+            font-size: 12px;
+            margin-bottom: 11px
+        }
+
+        .demoacc {
+            border: 1px solid #e6ebf4;
+            background: #fafbff;
+            border-radius: 11px;
+            padding: 10px 12px;
+            text-align: left;
+            display: flex;
+            width: 100%;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px
+        }
+
+        .demoacc:hover {
+            border-color: #9fa6e6;
+            background: #f4f5ff
+        }
+
+        .demoacc strong {
+            display: block;
+            font-size: 12px
+        }
+
+        .demoacc span {
+            font-size: 10px;
+            color: #8794aa
+        }
+
+        .authbottom {
+            font-size: 10px;
+            color: #a3aec0;
+            margin-top: 21px;
+            line-height: 1.7
+        }
+
+        .accounttype {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px
+        }
+
+        .accounttype button {
+            padding: 14px;
+            border: 1px solid #e2e7f0;
+            border-radius: 11px;
+            background: #fff;
+            text-align: left;
+            color: #5d6c82
+        }
+
+        .accounttype button.selected {
+            border-color: #7373ec;
+            background: #f5f6ff;
+            color: #474ec2
+        }
+
+        .accounttype strong {
+            display: block;
+            margin: 4px 0;
+            font-size: 12px
+        }
+
+        .accounttype small {
+            font-size: 10px
+        }
+
+        .modalback {
+            position: fixed;
+            inset: 0;
+            background: #10182a95;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 90;
+            padding: 18px;
+            backdrop-filter: blur(4px)
+        }
+
+        .modalback.visible {
+            display: flex
+        }
+
+        .modal {
+            background: #fff;
+            border-radius: 17px;
+            width: min(100%, 550px);
+            max-height: min(90vh, 850px);
+            overflow: auto;
+            box-shadow: 0 20px 90px #050c203d
+        }
+
+        .modal.wide {
+            width: min(100%, 765px)
+        }
+
+        .modalhead {
+            display: flex;
+            align-items: start;
+            gap: 15px;
+            justify-content: space-between;
+            padding: 21px 23px;
+            border-bottom: 1px solid #eff1f6
+        }
+
+        .modalhead h2 {
+            font-size: 18px;
+            margin: 0 0 3px
+        }
+
+        .modalhead p {
+            font-size: 11px;
+            color: #8a99aa;
+            margin: 0
+        }
+
+        .modalbody {
+            padding: 22px 23px;
+            max-height: 66vh;
+            overflow-y: auto
+        }
+
+        .modalfoot {
+            display: flex;
+            justify-content: flex-end;
+            gap: 9px;
+            flex-wrap: wrap;
+            padding: 16px 23px;
+            border-top: 1px solid #eff1f6
+        }
+
+        .toastwrap {
+            position: fixed;
+            bottom: 23px;
+            right: 22px;
+            z-index: 120;
+            display: grid;
+            gap: 8px;
+            max-width: min(390px, 90vw)
+        }
+
+        .toast {
+            padding: 12px 15px;
+            border: 1px solid #d5e6dc;
+            border-radius: 12px;
+            background: #fff;
+            color: #2c7058;
+            box-shadow: 0 10px 35px #10244018;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 9px
+        }
+
+        .toast.err {
+            border-color: #f3c7d2;
+            color: #bc4255
+        }
+
+        .toast svg {
+            width: 18px;
+            height: 18px
+        }
+
+        .switch {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 11px;
+            color: #7e8ca0
+        }
+
+        .heroGuest {
+            border-radius: 15px;
+            background: #f0f2ff;
+            padding: 23px 25px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px
+        }
+
+        .heroGuest strong {
+            font-size: 16px
+        }
+
+        .guestnav {
+            padding: 23px max(22px, 6vw);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            background: white;
+            border-bottom: 1px solid #edf0f5
+        }
+
+        .guestmain {
+            padding: 34px max(22px, 6vw);
+            max-width: 1400px;
+            margin: auto
+        }
+
+        .guestfooter {
+            text-align: center;
+            padding: 30px;
+            color: #8996ac;
+            font-size: 11px
+        }
+
+        .chartbars {
+            height: 180px;
+            display: flex;
+            align-items: end;
+            gap: 10px;
+            padding: 10px 0 6px;
+            border-bottom: 1px solid #e6eaf3
+        }
+
+        .chartbars .b {
+            flex: 1;
+            background: linear-gradient(0deg, #5657db, #b2b4ff);
+            border-radius: 7px 7px 0 0;
+            min-height: 5px;
+            position: relative
+        }
+
+        .chartbars .b:before {
+            content: attr(data-label);
+            position: absolute;
+            bottom: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            color: #9ba7ba;
+            white-space: nowrap
+        }
+
+        .divider {
+            height: 1px;
+            background: #e9edf4;
+            margin: 18px 0
+        }
+
+        .notice {
+            font-size: 11px;
+            color: #8f9baf
+        }
+
+        .loading {
+            padding: 30px;
+            text-align: center;
+            color: #6b7693
+        }
+
+        .cursor {
+            cursor: pointer
+        }
+
+        .formerr {
+            background: #fff1f2;
+            color: #bc3f54;
+            padding: 10px 13px;
+            border: 1px solid #f5d9de;
+            border-radius: 9px;
+            font-size: 12px;
+            display: none
+        }
+
+        .formerr.show {
+            display: block
+        }
+
+        .auth-mini {
+            font-size: 11px;
+            color: #7a87a0;
+            text-align: center
+        }
+
+        .auth-mini button {
+            border: 0;
+            background: none;
+            color: #5357cd;
+            font-weight: 750;
+            padding: 3px
+        }
+
+        .required {
+            color: var(--red)
+        }
+
+        @media(max-width:1250px) {
+            .kpis {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .split {
+                grid-template-columns: 1fr
+            }
+
+            .jobgrid {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media(max-width:970px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform .2s
+            }
+
+            .sidebar.open {
+                transform: none
+            }
+
+            .workspace {
+                margin: 0;
+                width: 100%
+            }
+
+            .mobilemenu {
+                display: inline-flex
+            }
+
+            .shade {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: #07132670;
+                z-index: 34
+            }
+
+            .shade.open {
+                display: block
+            }
+
+            .authpage {
+                grid-template-columns: 1fr
+            }
+
+            .authleft {
+                min-height: auto;
+                padding: 27px 30px
+            }
+
+            .authcontent {
+                margin: 20px 0
+            }
+
+            .authcontent h1 {
+                font-size: 34px
+            }
+
+            .authart {
+                display: none
+            }
+
+            .authright {
+                padding: 35px 27px
+            }
+
+            .authbox {
+                max-width: 620px
+            }
+
+            .profilegrid {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+
+        @media(max-width:650px) {
+            .main {
+                padding: 21px 15px 35px
+            }
+
+            .topbar {
+                padding: 0 14px;
+                height: 64px
+            }
+
+            .topbar .path span,
+            .topbar .right .pill,
+            .topbar .right .who {
+                display: none
+            }
+
+            .headline {
+                flex-direction: column;
+                gap: 13px
+            }
+
+            .headline h1 {
+                font-size: 25px
+            }
+
+            .headline .actions {
+                justify-content: flex-start
+            }
+
+            .kpis {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px
+            }
+
+            .kpi {
+                padding: 14px;
+                min-height: 124px
+            }
+
+            .kpi strong {
+                font-size: 25px
+            }
+
+            .jobgrid,
+            .two,
+            .three,
+            .matchgrid,
+            .profilegrid {
+                grid-template-columns: 1fr
+            }
+
+            .formgrid {
+                grid-template-columns: 1fr
+            }
+
+            .full {
+                grid-column: auto
+            }
+
+            .banner {
+                padding: 21px
+            }
+
+            .bannericon {
+                display: none
+            }
+
+            .cardtitle {
+                padding: 17px
+            }
+
+            .authleft {
+                padding: 22px
+            }
+
+            .authright {
+                padding: 30px 20px
+            }
+
+            .guestnav {
+                padding: 15px
+            }
+
+            .guestmain {
+                padding: 20px 15px
+            }
+
+            .heroGuest {
+                flex-direction: column;
+                align-items: flex-start
+            }
+
+            .modalbody {
+                max-height: 65vh;
+                padding: 17px
+            }
+
+            .modalhead,
+            .modalfoot {
+                padding: 15px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root">
+        <div class="loading">Loading SkillSync…</div>
+    </div>
+    <div id="modalRoot" class="modalback" role="presentation"></div>
+    <div id="toastRoot" class="toastwrap" aria-live="polite"></div>
+    <script>
+        (() => {
+            'use strict';
+            const KEY = 'skillsync_complete_v1', SID = 'skillsync_complete_session';
+            const stages = ['Applied', 'Screening', 'Assessment', 'Interview', 'Offer', 'Hired'];
+            const icons = { layers: '<path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/>', grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>', users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>', briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M7 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M2 12h20"/>', chart: '<path d="M3 3v18h18M7 17v-6M12 17V7M17 17v-10"/>', kanban: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/>', spark: '<path d="m12 3 1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9L12 3ZM19 17l.6 1.4L21 19l-1.4.6L19 21l-.6-1.4L17 19l1.4-.6L19 17Z"/>', clipboard: '<rect x="5" y="5" width="14" height="17" rx="2"/><path d="M9 5V3h6v2M9 12h6M9 16h6"/>', calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>', settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l-1.8 1.8a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.3h-2.6v-.3a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-1.8-1.8A1.7 1.7 0 0 0 8 15a1.7 1.7 0 0 0-1.5-1H6v-2.6h.5A1.7 1.7 0 0 0 8 10a1.7 1.7 0 0 0-.3-1.9l1.8-1.8a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5V5h2.6v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l1.8 1.8a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2v2.6h-.2a1.7 1.7 0 0 0-1.5 1.4Z"/>', logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>', login: '<path d="M14 21h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-5M9 17l5-5-5-5M14 12H3"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>', plus: '<path d="M12 5v14M5 12h14"/>', check: '<path d="m4 12 5 5L20 6"/>', x: '<path d="M18 6 6 18M6 6l12 12"/>', chevron: '<path d="m9 18 6-6-6-6"/>', arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>', download: '<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>', target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>', file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M8 13h8M8 17h8"/>', menu: '<path d="M4 6h16M4 12h16M4 18h16"/>', map: '<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15M15 6v15"/>', mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7L22 7"/>', shield: '<path d="m12 2 9 4v6c0 5-3.3 8.4-9 10-5.7-1.6-9-5-9-10V6l9-4Z"/><path d="m8 12 3 3 5-6"/>', school: '<path d="m2 10 10-6 10 6-10 6-10-6ZM6 12v6c4 3 8 3 12 0v-6M22 10v7"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/>', filter: '<path d="M4 5h16M7 12h10M10 19h4"/>', more: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>', refresh: '<path d="M3 11a9 9 0 0 1 15-6l3 3M21 3v5h-5M21 13a9 9 0 0 1-15 6l-3-3M3 21v-5h5"/>' };
+            const I = (n, s = 18) => `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">${icons[n] || icons.layers}</svg>`;
+            const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            const id = prefix => prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+            const today = () => new Date().toISOString().slice(0, 10);
+            const fmt = iso => iso ? new Date(String(iso).slice(0, 10) + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+            const initials = s => (String(s || '?').split(' ').filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase());
+            const avatar = (name) => `<span class="avatar c">${e(initials(name))}</span>`;
+            const stagepill = s => `<span class="pill ${s === 'Hired' || s === 'Open' || s === 'Active' ? 'green' : s === 'Interview' || s === 'Offer' ? 'blue' : s === 'Paused' || s === 'Pending' ? 'orange' : s === 'Suspended' || s === 'Closed' ? 'red' : ''}">${e(s)}</span>`;
+            const chips = ss => `<div class="chips">${(ss || []).map(s => `<span class="chip">${e(s)}</span>`).join('') || '<span class="hint">No skills listed</span>'}</div>`;
+            const btn = (label, action, kind = '') => `<button type="button" class="btn ${kind}" data-action="${action}">${label}</button>`;
+            const head = (title, desc, actions = '') => `<div class="headline"><div><div class="eyebrow">SKILLSYNC / WORKSPACE</div><h1>${e(title)}</h1><p>${e(desc)}</p></div><div class="actions">${actions}</div></div>`;
+            function toast(msg, bad = false) { const el = document.createElement('div'); el.className = 'toast' + (bad ? ' err' : ''); el.innerHTML = I(bad ? 'info' : 'check') + `<span>${e(msg)}</span>`; document.getElementById('toastRoot').appendChild(el); setTimeout(() => el.remove(), 3300) }
+            function modal(title, sub, content, footer = '', wide = false) { const root = document.getElementById('modalRoot'); root.innerHTML = `<div class="modal ${wide ? 'wide' : ''}" role="dialog" aria-modal="true" aria-label="${e(title)}"><div class="modalhead"><div><h2>${e(title)}</h2><p>${e(sub)}</p></div><button class="btn icononly" data-action="close-modal" aria-label="Close">${I('x')}</button></div><div class="modalbody">${content}</div>${footer ? `<div class="modalfoot">${footer}</div>` : ''}</div>`; root.classList.add('visible'); document.body.style.overflow = 'hidden'; root.querySelector('.modalhead button')?.focus() }
+            function closeModal() { const root = document.getElementById('modalRoot'); root.classList.remove('visible'); root.innerHTML = ''; document.body.style.overflow = '' }
+            const field = (label, name, value = '', type = 'text', required = false, extra = '') => `<div class="field"><label for="f_${e(name)}">${e(label)}${required ? ' <span class="required">*</span>' : ''}</label><input id="f_${e(name)}" name="${e(name)}" type="${e(type)}" value="${e(value)}" ${required ? 'required' : ''} ${extra}></div>`;
+            function seed() {
+                const o1 = 'org_north', o2 = 'org_vertex'; let employers = [{ id: o1, name: 'Northstar Digital', industry: 'Software & IT', location: 'Dhaka, Bangladesh', plan: 'Growth', status: 'Active', ownerId: 'u_employer', created: '2026-09-20' }, { id: o2, name: 'Vertex Labs', industry: 'Digital Agency', location: 'Chattogram, Bangladesh', plan: 'Starter', status: 'Active', ownerId: 'u_vertex', created: '2026-10-14' }]; let jobs = [
+                    { id: 'job_react', orgId: o1, title: 'Senior Frontend Developer', dept: 'Engineering', location: 'Dhaka', type: 'Hybrid', salary: '৳90,000 – ৳140,000', exp: 3, skills: ['React', 'JavaScript', 'TypeScript', 'REST API', 'Git'], status: 'Open', created: '2026-10-18', description: 'Build polished user interfaces with React, TypeScript and accessible component systems.' },
+                    { id: 'job_design', orgId: o1, title: 'Product Designer', dept: 'Design', location: 'Dhaka', type: 'On-site', salary: '৳55,000 – ৳85,000', exp: 2, skills: ['Figma', 'UI Design', 'UX Research', 'Prototyping'], status: 'Open', created: '2026-10-25', description: 'Design research-led product experiences and collaborate closely with engineers.' },
+                    { id: 'job_marketing', orgId: o1, title: 'Digital Marketing Specialist', dept: 'Marketing', location: 'Bangladesh', type: 'Remote', salary: '৳45,000 – ৳75,000', exp: 2, skills: ['SEO', 'Google Ads', 'Analytics', 'Content'], status: 'Open', created: '2026-10-29', description: 'Own campaign execution, reporting, conversion measurement and SEO.' },
+                    { id: 'job_backend', orgId: o1, title: 'Laravel Backend Developer', dept: 'Engineering', location: 'Dhaka', type: 'Hybrid', salary: '৳75,000 – ৳120,000', exp: 3, skills: ['PHP', 'Laravel', 'MySQL', 'API Design', 'Git'], status: 'Open', created: '2026-11-01', description: 'Develop secure APIs and maintain scalable Laravel services.' },
+                    { id: 'job_brand', orgId: o2, title: 'Brand & Visual Designer', dept: 'Creative', location: 'Chattogram', type: 'Hybrid', salary: '৳40,000 – ৳65,000', exp: 1, skills: ['Figma', 'Branding', 'Illustrator'], status: 'Open', created: '2026-11-03', description: 'Deliver brand identities, marketing assets and design systems.' },
+                    { id: 'job_content', orgId: o2, title: 'Content Marketing Executive', dept: 'Marketing', location: 'Remote', type: 'Remote', salary: '৳35,000 – ৳55,000', exp: 1, skills: ['Writing', 'SEO', 'Social Media'], status: 'Open', created: '2026-11-04', description: 'Plan and publish SEO-oriented multi-channel content.' }];
+                let apps = [
+                    ['ap1', 'job_react', 'Arif Rahman', 'arif@sample.test', 'Interview', ['React', 'JavaScript', 'TypeScript', 'REST API', 'Git'], 5, 92, '2026-11-03'], ['ap2', 'job_react', 'Nusrat Jahan', 'nusrat@sample.test', 'Assessment', ['React', 'JavaScript', 'REST API', 'Git'], 4, 88, '2026-11-02'], ['ap3', 'job_react', 'Tanvir Hasan', 'tanvir@sample.test', 'Screening', ['React', 'JavaScript', 'CSS'], 2, 74, '2026-11-01'], ['ap4', 'job_design', 'Maya Sultana', 'maya@sample.test', 'Offer', ['Figma', 'UI Design', 'UX Research', 'Prototyping'], 5, 96, '2026-10-29'], ['ap5', 'job_design', 'Farhan Kabir', 'farhan@sample.test', 'Interview', ['Figma', 'Prototyping', 'UI Design'], 3, 83, '2026-11-02'], ['ap6', 'job_marketing', 'Samiul Islam', 'samiul@sample.test', 'Hired', ['SEO', 'Google Ads', 'Analytics', 'Content'], 4, 93, '2026-10-28'], ['ap7', 'job_backend', 'Tahmina Chowdhury', 'tahmina@sample.test', 'Assessment', ['PHP', 'Laravel', 'MySQL', 'API Design', 'Git'], 5, 91, '2026-10-31'], ['ap8', 'job_backend', 'Rifat Hossain', 'rifat@sample.test', 'Applied', ['PHP', 'MySQL', 'Git'], 2, 63, '2026-11-05'], ['ap9', 'job_brand', 'Sadia Karim', 'sadia@sample.test', 'Screening', ['Figma', 'Illustrator', 'Branding'], 3, 85, '2026-11-05'], ['ap10', 'job_content', 'Junaid Islam', 'junaid@sample.test', 'Applied', ['Writing', 'SEO'], 1, 67, '2026-11-05'], ['ap11', 'job_react', 'Nadia Rahman', 'nadia@candidate.demo', 'Applied', ['React', 'JavaScript', 'TypeScript', 'Git'], 3, 0, '2026-11-06']
+                ].map(([id, jobId, name, email, status, skills, experience, testScore, applied]) => ({ id, jobId, userId: id === 'ap11' ? 'u_candidate' : null, name, email, status, skills, experience, testScore, applied, phone: '', location: 'Bangladesh', cvName: id === 'ap11' ? 'Nadia_CV.pdf' : '', coverNote: '', notes: '' }));
+                return { version: 1, users: [{ id: 'u_admin', name: 'SkillSync Admin', email: 'admin@skillsync.demo', role: 'admin', orgId: null }, { id: 'u_employer', name: 'Alex Morgan', email: 'hr@northstar.demo', role: 'employer', orgId: o1 }, { id: 'u_vertex', name: 'Mina Rahman', email: 'hr@vertex.demo', role: 'employer', orgId: o2 }, { id: 'u_candidate', name: 'Nadia Rahman', email: 'nadia@candidate.demo', role: 'candidate', orgId: null }], orgs: employers, jobs, apps, interviews: [{ id: 'inter1', appId: 'ap1', date: '2026-11-11', time: '11:30', interviewer: 'Alex Morgan', status: 'Scheduled' }, { id: 'inter2', appId: 'ap5', date: '2026-11-12', time: '14:00', interviewer: 'Alex Morgan', status: 'Scheduled' }], profiles: { u_candidate: { headline: 'Frontend Developer · React', location: 'Dhaka', phone: '', experience: 3, skills: ['React', 'JavaScript', 'TypeScript', 'Git'], education: 'BSc in Computer Science', cvName: 'Nadia_CV.pdf', cvSize: 0 } }, weights: { skills: 45, experience: 15, test: 25, profile: 15 } }
+            }
+            let db = null, userId = null, view = 'overview', search = '', filter = 'all', selectedJob = 'job_react', selectedApp = null, threshold = 0, authTab = 'login', signupRole = 'candidate', publicMode = false, pendingJob = null, mobileNav = false, matchWeightsExpanded = false;
+            const me = () => db?.users.find(u => u.id === userId) || null;
+            const myOrg = () => db.orgs.find(o => o.id === me()?.orgId);
+            const myJobs = () => db.jobs.filter(j => j.orgId === me()?.orgId);
+            const myApps = () => db.apps.filter(a => db.jobs.some(j => j.id === a.jobId && j.orgId === me()?.orgId));
+            const ownApps = () => db.apps.filter(a => a.userId === userId);
+            const orgOf = job => db.orgs.find(o => o.id === job?.orgId);
+            const jobOf = a => db.jobs.find(j => j.id === a.jobId);
+            const profile = () => db.profiles[userId] || { headline: '', phone: '', location: 'Dhaka', experience: 0, skills: [], education: '', cvName: '', cvSize: 0 };
+            const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)) } catch { toast('Browser storage disabled; changes may not persist.', true) } };
+            function stored() { try { return localStorage.getItem(KEY) } catch { return null } }
+            function saveSession() { try { if (userId) sessionStorage.setItem(SID, userId); else sessionStorage.removeItem(SID) } catch { } }
+            function getSession() { try { return sessionStorage.getItem(SID) } catch { return null } }
+            async function hash(p, salt) { const input = salt + '|' + p; if (globalThis.crypto?.subtle && globalThis.TextEncoder) { const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input)); return [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join('') } let h = 2166136261; for (let i = 0; i < input.length; i++)h = Math.imul(h ^ input.charCodeAt(i), 16777619); return 'demo_' + (h >>> 0).toString(16) }
+            function salt() { if (globalThis.crypto?.getRandomValues) { const a = new Uint8Array(12); crypto.getRandomValues(a); return [...a].map(v => v.toString(16).padStart(2, '0')).join('') } return id('salt') }
+            async function init() { try { const raw = stored(); db = raw ? JSON.parse(raw) : null; if (!db || !Array.isArray(db.users) || !Array.isArray(db.jobs) || !Array.isArray(db.apps)) db = null } catch { db = null } if (!db) { db = seed(); for (const u of db.users) { u.salt = salt(); u.pass = await hash('Demo1234', u.salt) } save() } userId = getSession(); if (!me()) userId = null; render() }
+            function goto(v) { view = v; search = ''; filter = 'all'; mobileNav = false; render(); window.scrollTo(0, 0) }
+            function score(a) { const job = jobOf(a); if (!job) return { total: 0, matched: [], missing: [], parts: { skills: 0, experience: 0, test: 0, profile: 0 } }; const matched = job.skills.filter(sk => (a.skills || []).some(x => x.toLowerCase() === sk.toLowerCase())); const missing = job.skills.filter(sk => !matched.includes(sk)); const parts = { skills: job.skills.length ? matched.length / job.skills.length : 1, experience: Math.min(1, (Number(a.experience) || 0) / Math.max(1, Number(job.exp) || 1)), test: Math.min(1, Number(a.testScore || 0) / 100), profile: Math.min(1, a.userId ? 0.85 : 0.75) }; const weights = db.weights; const total = Math.round(Object.keys(parts).reduce((sum, k) => sum + parts[k] * Number(weights[k] || 0), 0) / Object.values(weights).reduce((x, y) => x + Number(y), 0) * 100); return { total, matched, missing, parts } }
+            function render() {
+                const root = document.getElementById('root'); if (!me()) { root.innerHTML = publicMode ? guestPage() : authPage(); return } const u = me(); const title = u.role === 'admin' ? 'PLATFORM ADMIN' : u.role === 'candidate' ? 'CANDIDATE PORTAL' : 'RECRUITMENT OS'; const groups = u.role === 'candidate' ? [[['jobs', 'search', 'Find Jobs'], ['applications', 'clipboard', 'My Applications'], ['profile', 'user', 'My Profile']]] : u.role === 'admin' ? [[['overview', 'grid', 'Overview'], ['companies', 'briefcase', 'Companies'], ['users', 'users', 'Accounts'], ['jobs', 'search', 'All Jobs'], ['reports', 'chart', 'Reports']]] : [[['overview', 'grid', 'Overview'], ['jobs', 'briefcase', 'Job Management'], ['candidates', 'users', 'Candidates'], ['pipeline', 'kanban', 'Hiring Pipeline'], ['matching', 'spark', 'Smart Matching'], ['assessments', 'clipboard', 'Assessments'], ['interviews', 'calendar', 'Interviews']], [['reports', 'chart', 'Reports'], ['settings', 'settings', 'Settings']]];
+                if (u.role === 'candidate' && !['jobs', 'applications', 'profile'].includes(view)) view = 'jobs'; if (u.role === 'employer' && !['overview', 'jobs', 'candidates', 'pipeline', 'matching', 'assessments', 'interviews', 'reports', 'settings'].includes(view)) view = 'overview'; if (u.role === 'admin' && !['overview', 'companies', 'users', 'jobs', 'reports'].includes(view)) view = 'overview';
+                root.innerHTML = `<div class="shade ${mobileNav ? 'open' : ''}" id="navshade" data-action="close-nav"></div><div class="app"><aside class="sidebar ${mobileNav ? 'open' : ''}"><div class="brand"><div class="brandmark">${I('layers')}</div><div>SkillSync<small>${title}</small></div></div>${groups.map((group, i) => `<div class="navcaption">${i === 0 ? (u.role === 'candidate' ? 'Career dashboard' : 'Workspace') : 'Insights & account'}</div>${group.map(([name, ic, label]) => `<button class="navitem ${view === name ? 'active' : ''}" data-page="${name}">${I(ic)}${e(label)}${name === 'applications' ? `<span class="navcount">${ownApps().length}</span>` : name === 'candidates' ? `<span class="navcount">${myApps().length}</span>` : ''}</button>`).join('')}`).join('')}<div class="sidebottom"><div class="pill">${e(u.role === 'employer' ? myOrg()?.plan + ' plan' : u.role === 'candidate' ? 'Job seeker' : 'Platform owner')}</div><button style="margin-bottom:8px" data-action="change-password">${I('shield', 17)} Change password ${I('chevron', 15)}</button><button data-action="logout">${I('logout', 17)} Log out ${I('arrow', 15)}</button><div class="foot">Local browser demo · Not live authentication</div></div></aside><div class="workspace"><header class="topbar"><div class="path"><button class="btn icononly mobilemenu" data-action="mobile-nav" aria-label="Open menu">${I('menu')}</button>${I('layers', 15)} <span>${e(u.role === 'employer' ? myOrg()?.name : u.role === 'candidate' ? 'Candidate Portal' : 'SkillSync Admin')}</span>${I('chevron', 13)}<strong>${e(view.replace(/^[a-z]/, c => c.toUpperCase()))}</strong></div><div class="right"><span class="pill">${I('shield', 13)} Offline Prototype</span><div class="who"><span class="avatar">${e(initials(u.name))}</span><div><strong>${e(u.name)}</strong><small>${e(u.role === 'admin' ? 'Super Admin' : u.role === 'employer' ? 'Employer' : 'Candidate')}</small></div></div><button class="btn icononly" data-action="logout" title="Log out">${I('logout', 17)}</button></div></header><main class="main" id="content">${renderView()}</main></div></div>`
+            }
+            function renderView() { if (me().role === 'candidate') return ({ jobs: jobDiscover, applications: applicantTracking, profile: candidateProfile })[view](); if (me().role === 'admin') return ({ overview: adminOverview, companies: adminCompanies, users: adminUsers, jobs: adminJobs, reports: adminReports })[view](); return ({ overview: employerOverview, jobs: employerJobs, candidates: employerCandidates, pipeline: employerPipeline, matching: employerMatching, assessments: employerAssessments, interviews: employerInterviews, reports: employerReports, settings: employerSettings })[view]() }
+            function authPage() { return `<div class="authpage"><div class="authleft"><div class="brand"><div class="brandmark">${I('layers')}</div><div>SkillSync<small>RECRUITMENT PLATFORM</small></div></div><div class="authcontent"><span class="pill" style="background:#ffffff24;color:white">${I('spark', 14)} Smart hiring starts here</span><h1>Find the right talent.<br><em>Build what’s next.</em></h1><p>One connected workspace for employers and candidates. Publish positions, apply online, assess skills, track hiring and discover matched talent.</p><div class="authart"><div class="row between"><strong>Recruitment workspace</strong><span class="pill green">● Live demo</span></div><div class="stat"><span>${I('users', 16)} Candidate screening</span><strong>Skills-first</strong></div><div class="stat"><span>${I('kanban', 16)} Hiring pipeline</span><strong>6 stages</strong></div><div class="stat"><span>${I('shield', 16)} Account access</span><strong>3 roles</strong></div></div></div><div style="font-size:11px;color:#92a6c9">© 2026 SkillSync · Interactive product demonstration</div></div><div class="authright"><div class="authbox"><div class="eyebrow">YOUR RECRUITMENT WORKSPACE</div><h2>${authTab === 'login' ? 'Welcome back' : authTab === 'signup' ? 'Create your account' : 'Explore available jobs'}</h2><p>${authTab === 'login' ? 'Log in to your employer, candidate or admin dashboard.' : 'Create an account to explore a connected recruitment experience.'}</p><div class="tabs"><button class="${authTab === 'login' ? 'active' : ''}" data-auth-tab="login">Log in</button><button class="${authTab === 'signup' ? 'active' : ''}" data-auth-tab="signup">Sign up</button><button data-action="browse-public">Browse jobs ${I('arrow', 13)}</button></div>${authTab === 'login' ? loginForm() : signupForm()}<div class="demoaccounts"><h3>Explore with sample accounts</h3><button class="demoacc" data-demo="employer"><span class="badge-icon">${I('briefcase', 17)}</span><div class="grow"><strong>Employer dashboard</strong><span>hr@northstar.demo · Job posting & applicant management</span></div>${I('arrow', 15)}</button><button class="demoacc" data-demo="candidate"><span class="badge-icon">${I('user', 17)}</span><div class="grow"><strong>Candidate portal</strong><span>nadia@candidate.demo · Apply and track applications</span></div>${I('arrow', 15)}</button><button class="demoacc" data-demo="admin"><span class="badge-icon">${I('shield', 17)}</span><div class="grow"><strong>SkillSync super admin</strong><span>admin@skillsync.demo · Company and account administration</span></div>${I('arrow', 15)}</button><p class="hint">Sample password for all demo accounts: <strong>Demo1234</strong>.</p></div><div class="authbottom">This is an offline browser prototype. Accounts and data are stored locally in your browser, not on a server. Do not enter real passwords or personal CVs.</div></div></div></div>` }
+            function loginForm() { return `<form id="loginForm" class="authform"><div id="authErr" class="formerr" role="alert"></div>${field('Email address', 'email', '', 'email', true, 'autocomplete="email" placeholder="you@company.com"')}${field('Password', 'password', '', 'password', true, 'autocomplete="current-password" placeholder="Enter password"')}<button class="btn primary fill" type="submit" style="height:46px">${I('login')} Log in to SkillSync</button><div class="auth-mini">New to SkillSync? <button type="button" data-auth-tab="signup">Create an account</button></div></form>` }
+            function signupForm() { return `<form id="signupForm" class="authform"><div id="authErr" class="formerr" role="alert"></div><div class="field"><label>Account type <span class="required">*</span></label><div class="accounttype"><button type="button" data-signup-role="candidate" class="${signupRole === 'candidate' ? 'selected' : ''}">${I('user', 20)}<strong>Job seeker</strong><small>Find jobs and apply</small></button><button type="button" data-signup-role="employer" class="${signupRole === 'employer' ? 'selected' : ''}">${I('briefcase', 20)}<strong>Employer</strong><small>Post jobs and hire</small></button></div></div><input type="hidden" name="role" value="${e(signupRole)}"/>${field('Full name', 'name', '', 'text', true, 'maxlength="90" placeholder="Your name"')}${signupRole === 'employer' ? field('Company name', 'company', '', 'text', true, 'maxlength="100" placeholder="Business / organization name"') : ''}${field('Email address', 'email', '', 'email', true, 'autocomplete="email" placeholder="name@example.com"')}${field('Password (at least 8 characters)', 'password', '', 'password', true, 'minlength="8" autocomplete="new-password" placeholder="Create password"')}${field('Confirm password', 'confirm', '', 'password', true, 'minlength="8" autocomplete="new-password" placeholder="Repeat password"')}<label class="switch"><input type="checkbox" name="accept" required> I understand this is a local, non-production demo.</label><button class="btn primary fill" type="submit" style="height:46px">${I('plus')} Create ${signupRole === 'candidate' ? 'candidate' : 'employer'} account</button><div class="auth-mini">Have an account? <button type="button" data-auth-tab="login">Log in</button></div></form>` }
+            function guestPage() { return `<div style="min-height:100vh"><header class="guestnav"><div class="brand"><div class="brandmark">${I('layers')}</div><div>SkillSync<small>OPEN POSITIONS</small></div></div><div class="row wrap"><button class="btn" data-action="landing">${I('login')} Log in</button><button class="btn primary" data-action="new-signup">Create account</button></div></header><main class="guestmain"><div class="heroGuest"><div><strong>Discover your next opportunity.</strong><p class="muted" style="margin:6px 0 0;font-size:12px">Explore open jobs. Log in or sign up to send your application.</p></div><button class="btn primary" data-action="new-signup">Join as a candidate ${I('arrow')}</button></div>${head('Open Positions', 'Sample jobs posted by the demo companies.')}<div class="toolbar"><input class="searchfield" id="search" value="${e(search)}" placeholder="Search job title, skill, company…"><select id="filter"><option value="all">All work styles</option>${['Remote', 'Hybrid', 'On-site'].map(t => `<option ${filter === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div>${jobCards(db.jobs.filter(j => j.status === 'Open' && orgOf(j)?.status === 'Active'), true)}</main><div class="guestfooter">SkillSync · Browser demo · Not a live job board</div></div>` }
+            function jobCards(list, isGuest = false) { const found = list.filter(j => { const org = orgOf(j); return `${j.title} ${j.dept} ${j.location} ${j.skills.join(' ')} ${org?.name}`.toLowerCase().includes(search.toLowerCase()) && (filter === 'all' || j.type === filter) }); return found.length ? `<div class="jobgrid">${found.map(j => { const applied = !!db.apps.find(a => a.jobId === j.id && a.userId === userId), org = orgOf(j); return `<article class="card jobcard"><div class="row between"><div class="badge-icon">${I('briefcase', 19)}</div>${stagepill(j.status)}</div><div><small class="eyebrow">${e(j.dept)} · ${e(org?.name)}</small><h3>${e(j.title)}</h3><p>${e(j.description || 'Review role requirements and apply online.')}</p></div><div class="jobmeta"><span>${I('map', 14)} ${e(j.location)}</span><span>${I('users', 14)} ${e(j.type)}</span><span>${I('clock', 14)} ${Number(j.exp)}+ yr</span></div>${chips(j.skills)}<div class="bottom"><strong>${e(j.salary || 'Not specified')}</strong><div class="row wrap"><button class="btn sm" data-action="job-detail" data-id="${e(j.id)}">Details</button>${applied ? '<span class="pill green">Applied</span>' : `<button class="btn sm primary" data-action="apply" data-id="${e(j.id)}">Apply Now ${I('arrow', 13)}</button>`}</div></div></article>` }).join('')}</div>` : `<div class="card empty">${I('search')}<h3>No matching openings</h3><p>Try changing your search or filters.</p></div>` }
+            function jobDiscover() { return `<div class="banner"><div><span class="pill">CAREER OPPORTUNITIES</span><h2>Find a job that fits your skills.</h2><p>Explore roles from demo employers, submit an application and follow every step of your hiring journey.</p></div><div class="bannericon">${I('briefcase')}</div></div>${head('Find Jobs', 'Search current openings and apply with your candidate profile.', btn(I('clipboard') + ' My Applications', 'go-applications'))}<div class="toolbar"><input class="searchfield" id="search" value="${e(search)}" placeholder="Search role, company, location or skill…"/><select id="filter"><option value="all">All work styles</option>${['Remote', 'Hybrid', 'On-site'].map(t => `<option ${filter === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div>${jobCards(db.jobs.filter(j => j.status === 'Open' && orgOf(j)?.status === 'Active'))}<div class="foot">All jobs and employers shown here are fictional examples. Applications exist only in this browser.</div>` }
+            function applicantTracking() { const items = ownApps().slice().sort((a, b) => String(b.applied).localeCompare(String(a.applied))); return head('My Applications', 'Track your submissions and employer-managed status updates.', btn(I('search') + ' Browse Jobs', 'go-jobs', 'primary')) + `<div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))">${metric('Total Applications', items.length, 'clipboard')}${metric('Interviews', items.filter(a => ['Interview', 'Offer'].includes(a.status)).length, 'calendar', 'orange')}${metric('Offers / Hired', items.filter(a => ['Offer', 'Hired'].includes(a.status)).length, 'check', 'green')}</div>${items.length ? `<div style="display:grid;gap:14px">${items.map(a => { const j = jobOf(a), org = orgOf(j), n = stages.indexOf(a.status); return `<div class="card pad"><div class="row between wrap"><div><small class="eyebrow">${e(org?.name)}</small><h3 style="margin:5px 0">${e(j?.title)}</h3><div class="muted" style="font-size:11px">Applied ${fmt(a.applied)} · CV: ${e(a.cvName || 'Not attached')}</div></div><div class="row wrap">${stagepill(a.status)}<button class="btn sm" data-action="application-detail" data-id="${e(a.id)}">Details ${I('arrow', 14)}</button></div></div><div class="progress" aria-label="Hiring stage: ${e(a.status)}">${stages.map((s, i) => `<span title="${e(s)}" class="${i <= n ? 'done' : ''}"></span>`).join('')}</div><div class="row between"><span class="hint">Application → Screening → Assessment → Interview → Offer → Hired</span><strong style="font-size:11px">${e(a.status)}</strong></div></div>` }).join('')}</div>` : `<div class="card empty">${I('clipboard')}<h3>No applications yet</h3><p>Browse open roles and submit your first application.</p>${btn('Find Jobs', 'go-jobs', 'primary')}</div>`}` }
+            function candidateProfile() { const p = profile(), u = me(); return head('My Profile', 'Update your career details and keep skills ready for future applications.', btn(I('settings') + ' Edit Profile', 'edit-profile', 'primary')) + `<div class="card pad"><div class="row wrap">${avatar(u.name)}<div class="grow"><h2 style="font-size:18px;margin:0">${e(u.name)}</h2><span class="muted">${e(p.headline || 'Add a professional headline')}</span></div><span class="pill blue">${ownApps().length} applications</span></div><div class="divider"></div><div class="profilegrid">${infobox('Email', u.email)}${infobox('Location', p.location)}${infobox('Experience', Number(p.experience) + ' years')}${infobox('Phone', p.phone)}${infobox('Education', p.education)}${infobox('CV selected', p.cvName)}</div><h3 style="font-size:13px;margin:23px 0 12px">My skills</h3>${chips(p.skills)}<div class="alert" style="margin-top:21px">${I('info', 17)} In this offline demo, CV file content is never uploaded or stored. Only the file name and size are remembered.</div></div>` }
+            function infobox(label, value) { return `<div class="info"><small>${e(label)}</small><strong>${e(value || 'Not provided')}</strong></div>` }
+            function metric(title, num, ic = 'grid', color = '') { return `<div class="card kpi"><div class="ic ${color}">${I(ic)}</div><strong>${e(num)}</strong><span>${e(title)}</span></div>` }
+            function employerOverview() { const apps = myApps(), jobs = myJobs(); const active = jobs.filter(j => j.status === 'Open').length; const avg = apps.length ? Math.round(apps.reduce((s, a) => s + score(a).total, 0) / apps.length) : 0; let vals = stages.map(s => apps.filter(a => a.status === s).length); let recent = apps.slice().sort((a, b) => String(b.applied).localeCompare(String(a.applied))).slice(0, 6); return head('Hiring Overview', `Welcome back, ${me().name}. Your recruitment activity in one place.`, btn(I('plus') + ' Create Job', 'new-job', 'primary') + btn(I('users') + ' Hiring Pipeline', 'go-pipeline')) + `<div class="kpis">${metric('Open Positions', active, 'briefcase')}${metric('Total Applicants', apps.length, 'users', 'blue')}${metric('In Interviews', apps.filter(a => ['Interview', 'Offer'].includes(a.status)).length, 'calendar', 'orange')}${metric('Average Match', avg + '%', 'spark', 'green')}</div><div class="split"><div class="card"><div class="cardtitle"><div><h3>Recent applicants</h3><small>Most recent submissions for your company</small></div><button class="btn sm" data-action="go-candidates">View all ${I('arrow', 13)}</button></div>${candidateTable(recent)}</div><div class="card pad"><h3 style="font-size:15px">Hiring Pipeline</h3><div class="hint">Stage distribution in your company</div>${stages.map((s, i) => `<div style="margin-top:16px"><div class="row between" style="font-size:11px"><span>${e(s)}</span><strong>${vals[i]}</strong></div><div class="bar" style="margin-top:6px"><span style="width:${apps.length ? Math.round(vals[i] / apps.length * 100) : 0}%"></span></div></div>`).join('')}<button class="btn soft sm" style="margin-top:17px" data-action="go-pipeline">Open pipeline ${I('arrow', 14)}</button></div></div><div class="card" style="margin-top:18px"><div class="cardtitle"><h3>Active job positions</h3><button class="btn sm" data-action="go-jobs">Manage jobs ${I('arrow', 14)}</button></div>${jobTable(jobs.filter(j => j.status === 'Open').slice(0, 5))}</div><div class="foot">These KPI metrics use actual demo workspace records; recruitment scores are simulated, explainable and not hiring decisions.</div>` }
+            function candidateTable(apps) { return apps.length ? `<div class="tablewrap"><table class="table"><thead><tr><th>Candidate</th><th>Position</th><th>Stage</th><th>Match</th><th>Action</th></tr></thead><tbody>${apps.map(a => `<tr><td><div class="who">${avatar(a.name)}<div><strong>${e(a.name)}</strong><small>${e(a.email)}</small></div></div></td><td>${e(jobOf(a)?.title)}</td><td>${stagepill(a.status)}</td><td><strong>${score(a).total}%</strong></td><td><button class="btn sm" data-action="candidate-detail" data-id="${e(a.id)}">Review</button></td></tr>`).join('')}</tbody></table></div>` : `<div class="empty">${I('users')}<h3>No candidates yet</h3><p>Applications appear here when candidates submit them.</p></div>` }
+            function jobTable(jobs) { return jobs.length ? `<div class="tablewrap"><table class="table"><thead><tr><th>Position</th><th>Department</th><th>Applications</th><th>Work type</th><th>Status</th><th>Actions</th></tr></thead><tbody>${jobs.map(j => `<tr><td><strong>${e(j.title)}</strong><span class="sub">${e(j.location)} · ${fmt(j.created)}</span></td><td>${e(j.dept)}</td><td><strong>${db.apps.filter(a => a.jobId === j.id).length}</strong></td><td>${e(j.type)}</td><td>${stagepill(j.status)}</td><td><div class="row"><button class="btn sm" data-action="job-detail" data-id="${e(j.id)}">View</button><button class="btn sm ${j.status === 'Open' ? '' : 'soft'}" data-action="toggle-job" data-id="${e(j.id)}">${j.status === 'Open' ? 'Pause' : 'Open'}</button></div></td></tr>`).join('')}</tbody></table></div>` : `<div class="empty">${I('briefcase')}<h3>No jobs created</h3><p>Post your first open position to start hiring.</p>${btn('Create a job', 'new-job', 'primary')}</div>` }
+            function employerJobs() { const jobs = myJobs().filter(j => `${j.title} ${j.dept} ${j.skills.join(' ')}`.toLowerCase().includes(search.toLowerCase()) && (filter === 'all' || j.status === filter)); return head('Job Management', 'Create, publish, pause and manage your company’s positions.', btn(I('plus') + ' Create Job', 'new-job', 'primary')) + `<div class="toolbar"><input class="searchfield" id="search" value="${e(search)}" placeholder="Search job title or skills…"><select id="filter"><option value="all">All job statuses</option>${['Open', 'Paused', 'Closed'].map(t => `<option ${filter === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div><div class="card">${jobTable(jobs)}</div><div class="foot">A job only appears in the candidate portal when its status is Open and its company is Active.</div>` }
+            function employerCandidates() { const apps = myApps().filter(a => `${a.name} ${a.email} ${jobOf(a)?.title} ${a.skills.join(' ')}`.toLowerCase().includes(search.toLowerCase()) && (filter === 'all' || a.status === filter)); return head('Candidates', 'Review every applicant and move them through the hiring process.', btn(I('download') + ' Export CSV', 'export-csv')) + `<div class="toolbar"><input class="searchfield" id="search" value="${e(search)}" placeholder="Search candidates, roles or skills…"><select id="filter"><option value="all">All stages</option>${stages.map(t => `<option ${filter === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div><div class="card">${candidateTable(apps)}</div>` }
+            function employerPipeline() { const apps = myApps().filter(a => filter === 'all' || a.jobId === filter); return head('Hiring Pipeline', 'Drag applicant cards between stages or open a candidate to change status.', btn(I('plus') + ' Create Job', 'new-job', 'primary')) + `<div class="toolbar"><select id="filter"><option value="all">All positions</option>${myJobs().map(j => `<option value="${e(j.id)}" ${filter === j.id ? 'selected' : ''}>${e(j.title)}</option>`).join('')}</select><span class="muted" style="font-size:11px">${apps.length} candidates</span></div><div class="kanban">${stages.map(s => `<div class="kanstage" data-dropstage="${e(s)}"><div class="kanhead">${e(s)} <span class="pill">${apps.filter(a => a.status === s).length}</span></div>${apps.filter(a => a.status === s).map(a => `<div class="kancard" draggable="true" data-dragid="${e(a.id)}" data-action="candidate-detail" data-id="${e(a.id)}"><div class="row">${avatar(a.name)}<strong style="font-size:12px">${e(a.name)}</strong></div><p>${e(jobOf(a)?.title)}</p><div class="row between"><strong style="font-size:12px;color:#535bd4">${score(a).total}% match</strong>${I('chevron', 14)}</div></div>`).join('') || '<div class="kanempty">Drop candidates here</div>'}</div>`).join('')}</div><div class="alert">${I('info', 16)} Dragging updates the applicant's status in the candidate's own account immediately on this device. Real production use needs a shared server.</div>` }
+            function employerMatching() { const jobs = myJobs(); const job = jobs.find(j => j.id === selectedJob) || jobs[0], apps = job ? myApps().filter(a => a.jobId === job.id).sort((a, b) => score(b).total - score(a).total) : []; const selected = apps.find(a => a.id === selectedApp) || apps[0]; return head('Smart Candidate Matching', 'Explainable rule-based scores — for human review, never automatic rejection.', btn(I('settings') + ' Scoring Weights', 'match-weights')) + `<div class="toolbar"><select id="matchJob"><option value="">Choose a position</option>${jobs.map(j => `<option value="${e(j.id)}" ${j.id === job?.id ? 'selected' : ''}>${e(j.title)}</option>`).join('')}</select><select id="matchThreshold">${[0, 40, 60, 75, 85].map(t => `<option value="${t}" ${threshold === t ? 'selected' : ''}>Match at least ${t}%</option>`).join('')}</select></div>${job ? `<div class="alert" style="margin-bottom:17px">${I('target', 16)} <strong>${e(job.title)}</strong> · Required: ${e(job.skills.join(', '))} · ${job.exp}+ years experience</div><div class="matchgrid"><div class="card"><div class="cardtitle"><h3>Ranked applicants</h3><span class="hint">${apps.length} candidates</span></div>${apps.filter(a => score(a).total >= threshold).map(a => `<div class="matchitem ${selected?.id === a.id ? 'selected' : ''}" data-action="select-match" data-id="${e(a.id)}">${avatar(a.name)}<div class="grow"><strong>${e(a.name)}</strong><div class="hint">${e(a.status)} · ${Number(a.experience)} years</div></div><strong class="score">${score(a).total}%</strong></div>`).join('') || '<div class="empty">No candidates above this threshold</div>'}</div><div class="card pad">${selected ? matchingDetail(selected) : '<div class="empty">Select a candidate to view matching details.</div>'}</div></div>` : '<div class="card empty">Create a job to start matching.</div>'}` }
+            function matchingDetail(a) { const r = score(a); return `<div class="row between"><div><div class="eyebrow">MATCH BREAKDOWN</div><h2 style="margin:5px 0">${e(a.name)}</h2><div class="hint">${e(a.status)} · ${Number(a.experience)} years</div></div><strong style="font-size:31px;color:var(--blue)">${r.total}%</strong></div><div class="divider"></div>${Object.entries(r.parts).map(([k, v]) => `<div style="margin-bottom:14px"><div class="row between" style="font-size:11px"><span>${({ skills: 'Required skills', experience: 'Experience', test: 'Skill assessment', profile: 'Profile completeness' })[k]}</span><strong>${Math.round(v * 100)}%</strong></div><div class="bar" style="margin-top:6px"><span style="width:${Math.round(v * 100)}%"></span></div></div>`).join('')}<div class="divider"></div><div class="eyebrow" style="margin-bottom:9px">MATCHED SKILLS</div>${chips(r.matched)}<div class="eyebrow" style="margin:17px 0 9px">NOT YET VERIFIED / MISSING</div>${chips(r.missing)}<div class="alert" style="margin-top:20px">${I('info', 15)} This is an illustrative ranking, not proof of job fitness. Human review and fairness checks are necessary.</div><button class="btn primary" style="margin-top:14px" data-action="candidate-detail" data-id="${e(a.id)}">Open candidate ${I('arrow', 14)}</button>` }
+            function employerAssessments() { return head('Skill Assessments', 'Review and edit sample skill-test results for applicants.') + `<div class="card">${myApps().length ? `<div class="tablewrap"><table class="table"><thead><tr><th>Candidate</th><th>Position</th><th>Assessment</th><th>Status</th><th>Action</th></tr></thead><tbody>${myApps().map(a => `<tr><td><strong>${e(a.name)}</strong></td><td>${e(jobOf(a)?.title)}</td><td><strong>${a.testScore ? a.testScore + '%' : 'Not taken'}</strong></td><td>${stagepill(a.status)}</td><td><button class="btn sm" data-action="test-score" data-id="${e(a.id)}">Update Result</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">No assessments available.</div>'}</div><div class="foot">This prototype stores manually entered sample scores; no real exam engine or proctoring is connected.</div>` }
+            function employerInterviews() { const items = db.interviews.filter(i => myApps().some(a => a.id === i.appId)); return head('Interviews', 'Schedule candidate interviews and manage their progress.', btn(I('calendar') + ' Schedule Interview', 'new-interview', 'primary')) + `<div class="card">${items.length ? `<div class="tablewrap"><table class="table"><thead><tr><th>Candidate</th><th>Position</th><th>Date / time</th><th>Interviewer</th><th>Status</th><th>Action</th></tr></thead><tbody>${items.map(i => { const a = db.apps.find(a => a.id === i.appId); return `<tr><td><strong>${e(a?.name)}</strong></td><td>${e(jobOf(a)?.title)}</td><td>${fmt(i.date)} · ${e(i.time)}</td><td>${e(i.interviewer)}</td><td>${stagepill(i.status)}</td><td><button class="btn sm" data-action="interview-status" data-id="${e(i.id)}">${i.status === 'Scheduled' ? 'Complete' : 'Reopen'}</button></td></tr>` }).join('')}</tbody></table></div>` : `<div class="empty">${I('calendar')}<h3>No interviews scheduled</h3>${btn('Schedule an interview', 'new-interview', 'primary')}</div>`}</div>` }
+            function employerReports() { const jobs = myJobs(), apps = myApps(); const busiest = jobs.map(j => ({ name: j.title, num: apps.filter(a => a.jobId === j.id).length })).sort((a, b) => b.num - a.num); return head('Recruitment Reports', 'A snapshot of your job and application activity.', btn(I('download') + ' Export Applicants', 'export-csv')) + `<div class="kpis">${metric('Positions', jobs.length, 'briefcase')}${metric('Applications', apps.length, 'users', 'blue')}${metric('Hired', apps.filter(a => a.status === 'Hired').length, 'check', 'green')}${metric('Interviews', apps.filter(a => a.status === 'Interview').length, 'calendar', 'orange')}</div><div class="two"><div class="card pad"><h3>Applications by position</h3>${busiest.map(x => `<div style="margin-top:16px"><div class="row between" style="font-size:11px"><span>${e(x.name)}</span><strong>${x.num}</strong></div><div class="bar" style="margin-top:6px"><span style="width:${Math.round(x.num / Math.max(1, apps.length) * 100)}%"></span></div></div>`).join('') || '<p>No jobs yet</p>'}</div><div class="card pad"><h3>Hiring stage distribution</h3>${stages.map(s => `<div class="row between" style="margin:16px 0"><span>${e(s)}</span><strong>${apps.filter(a => a.status === s).length}</strong></div>`).join('')}</div></div>` }
+            function employerSettings() { const o = myOrg(); return head('Workspace Settings', 'Manage your company profile and demo subscription.') + `<div class="card pad" style="max-width:810px"><form id="orgForm" class="formgrid">${field('Company name', 'name', o.name, 'text', true)}${field('Industry', 'industry', o.industry, 'text', true)}${field('Location', 'location', o.location, 'text')}${field('Account owner', 'owner', me().name, 'text', true)}<div class="full alert">${I('shield', 16)} Plan: <strong>${e(o.plan)}</strong> · Account: <strong>${e(o.status)}</strong> · Company verification and billing are simulated.</div><div class="full"><button type="submit" class="btn primary">Save workspace settings</button></div></form></div>` }
+            function adminOverview() { const orgs = db.orgs, users = db.users, apps = db.apps; return head('Platform Overview', 'Manage employers, candidates and the SkillSync demo ecosystem.') + `<div class="kpis">${metric('Companies', orgs.length, 'briefcase')}${metric('Registered Users', users.length, 'users', 'blue')}${metric('Open Jobs', db.jobs.filter(j => j.status === 'Open').length, 'clipboard', 'green')}${metric('Applications', apps.length, 'chart', 'orange')}</div><div class="two"><div class="card"><div class="cardtitle"><h3>Companies</h3><button class="btn sm" data-action="go-companies">Manage ${I('arrow', 14)}</button></div>${orgs.map(o => `<div class="row between" style="padding:15px 20px;border-top:1px solid #f1f3f6"><div><strong>${e(o.name)}</strong><div class="hint">${e(o.plan)} · ${e(o.industry)}</div></div>${stagepill(o.status)}</div>`).join('')}</div><div class="card pad"><h3>Platform snapshot</h3><div class="row between" style="margin:19px 0"><span class="muted">Candidate accounts</span><strong>${users.filter(u => u.role === 'candidate').length}</strong></div><div class="row between" style="margin:19px 0"><span class="muted">Employer accounts</span><strong>${users.filter(u => u.role === 'employer').length}</strong></div><div class="row between" style="margin:19px 0"><span class="muted">Active companies</span><strong>${orgs.filter(o => o.status === 'Active').length}</strong></div><div class="row between" style="margin:19px 0"><span class="muted">Hired applicants</span><strong>${apps.filter(a => a.status === 'Hired').length}</strong></div></div></div>` }
+            function adminCompanies() { return head('Company Management', 'View subscriptions, verify and suspend demo employer workspaces.') + `<div class="card"><div class="tablewrap"><table class="table"><thead><tr><th>Company</th><th>Plan</th><th>Jobs</th><th>Applications</th><th>Status</th><th>Actions</th></tr></thead><tbody>${db.orgs.map(o => `<tr><td><strong>${e(o.name)}</strong><span class="sub">${e(o.industry)} · ${e(o.location)}</span></td><td><select data-org-plan="${e(o.id)}">${['Starter', 'Growth', 'Business'].map(t => `<option ${o.plan === t ? 'selected' : ''}>${t}</option>`).join('')}</select></td><td>${db.jobs.filter(j => j.orgId === o.id).length}</td><td>${db.apps.filter(a => db.jobs.some(j => j.id === a.jobId && j.orgId === o.id)).length}</td><td>${stagepill(o.status)}</td><td><button class="btn sm ${o.status === 'Active' ? 'danger' : 'soft'}" data-action="toggle-company" data-id="${e(o.id)}">${o.status === 'Active' ? 'Suspend' : 'Activate'}</button></td></tr>`).join('')}</tbody></table></div></div><div class="foot">Demo signups activate automatically. A production SaaS would require legal verification, payment checks and server-based access control.</div>` }
+            function adminUsers() { return head('Account Directory', 'Review locally registered accounts and their roles.') + `<div class="card"><div class="tablewrap"><table class="table"><thead><tr><th>Person</th><th>Email</th><th>Role</th><th>Company</th></tr></thead><tbody>${db.users.map(u => `<tr><td><strong>${e(u.name)}</strong></td><td>${e(u.email)}</td><td>${stagepill(u.role)}</td><td>${e(db.orgs.find(o => o.id === u.orgId)?.name || '—')}</td></tr>`).join('')}</tbody></table></div></div>` }
+            function adminJobs() { return head('All Posted Jobs', 'Review jobs created by any employer.') + `<div class="card"><div class="tablewrap"><table class="table"><thead><tr><th>Job title</th><th>Employer</th><th>Applications</th><th>Status</th><th>Details</th></tr></thead><tbody>${db.jobs.map(j => `<tr><td><strong>${e(j.title)}</strong></td><td>${e(orgOf(j)?.name)}</td><td>${db.apps.filter(a => a.jobId === j.id).length}</td><td>${stagepill(j.status)}</td><td><button class="btn sm" data-action="job-detail" data-id="${e(j.id)}">View</button></td></tr>`).join('')}</tbody></table></div></div>` }
+            function adminReports() { return head('Platform Reports', 'Summary metrics across all demo companies.', btn(I('refresh') + ' Reset Demo Data', 'reset-demo', 'danger')) + `<div class="kpis">${metric('Companies', db.orgs.length, 'briefcase')}${metric('Candidates', db.users.filter(u => u.role === 'candidate').length, 'users', 'blue')}${metric('Job Posts', db.jobs.length, 'clipboard', 'orange')}${metric('Total Applications', db.apps.length, 'chart', 'green')}</div><div class="card pad"><h3>Applications by employer</h3>${db.orgs.map(o => { const count = db.apps.filter(a => db.jobs.find(j => j.id === a.jobId)?.orgId === o.id).length; return `<div style="margin-top:21px"><div class="row between"><span>${e(o.name)}</span><strong>${count}</strong></div><div class="bar" style="margin-top:8px"><span style="width:${Math.round(count / Math.max(1, db.apps.length) * 100)}%"></span></div></div>` }).join('')}</div>` }
+            function jobDetail(jobId) { const j = db.jobs.find(j => j.id === jobId); if (!j) return toast('Job not found', true); const org = orgOf(j); let canApply = me()?.role === 'candidate' && org?.status === 'Active' && j.status === 'Open'; const exists = !!db.apps.find(a => a.userId === userId && a.jobId === j.id); modal(j.title, `${org?.name} · ${j.dept} · ${j.type}`, `<div class="row between wrap">${stagepill(j.status)}<strong>${e(j.salary)}</strong></div><div class="profilegrid" style="margin:18px 0">${infobox('Work type', j.type)}${infobox('Location', j.location)}${infobox('Experience', j.exp + '+ years')}</div><div class="divider"></div><h3>About the role</h3><p style="font-size:12px;color:#63728b">${e(j.description || 'No additional description available.')}</p><h3>Required skills</h3>${chips(j.skills)}<div class="alert" style="margin-top:18px">${I('info', 16)} Job data is fictional for this demo.</div>`, (canApply && !exists ? `<button class="btn primary" data-action="apply" data-id="${e(j.id)}">Apply now ${I('arrow', 16)}</button>` : exists ? '<span class="pill green">You have applied</span>' : '') + btn('Close', 'close-modal')) }
+            function applyModal(jobId) { const j = db.jobs.find(x => x.id === jobId); if (!j || j.status !== 'Open' || orgOf(j)?.status !== 'Active') return toast('This position is not accepting applications', true); if (!me()) { pendingJob = jobId; authTab = 'signup'; signupRole = 'candidate'; publicMode = false; render(); toast('Create a candidate account or log in to apply'); return } if (me().role !== 'candidate') return toast('Only candidate accounts can submit job applications', true); if (db.apps.some(a => a.jobId === jobId && a.userId === userId)) return toast('You have already applied to this position', true); const p = profile(); modal('Apply for ' + j.title, `Submit your application to ${orgOf(j)?.name}.`, `<form id="applyForm" data-job="${e(j.id)}" class="formgrid">${field('Full name', 'name', me().name, 'text', true)}${field('Email', 'email', me().email, 'email', true, 'readonly')}${field('Location', 'location', p.location)}${field('Experience (years)', 'experience', p.experience, 'number', true, 'min="0" max="60"')}${field('Skills (comma-separated)', 'skills', (p.skills || []).join(', '), 'text', true, 'placeholder="React, JavaScript, Git"')}<div class="field"><label>CV File (PDF / DOC / DOCX / TXT)</label><input type="file" name="cv" id="cvInput" accept=".pdf,.doc,.docx,.txt"><span class="fieldhint">Saved CV: ${e(p.cvName || 'Not selected')} · Content is not uploaded or stored</span><div id="cvStatus" class="hint"></div></div><div class="field full"><label>Cover letter (optional)</label><textarea name="coverNote" maxlength="1000" placeholder="Explain your interest in this role..."></textarea></div><label class="switch full"><input type="checkbox" required name="consent"> I consent to share these demo application details with the simulated employer workspace on this device.</label></form>`, btn('Cancel', 'close-modal') + `<button class="btn primary" form="applyForm" type="submit">${I('check')} Submit Application</button>`, true) }
+            function editProfile() { const p = profile(); modal('Edit Candidate Profile', 'Keep your information ready for job applications.', `<form id="profileForm" class="formgrid">${field('Full name', 'name', me().name, 'text', true)}${field('Professional headline', 'headline', p.headline)}${field('Location', 'location', p.location)}${field('Phone', 'phone', p.phone)}${field('Experience (years)', 'experience', p.experience, 'number', true, 'min="0" max="60"')}${field('Education', 'education', p.education)}<div class="field full"><label>Skills (comma-separated) *</label><input name="skills" value="${e((p.skills || []).join(', '))}" required placeholder="e.g. JavaScript, React, Figma"></div><div class="field full"><label>CV file (optional, max 5 MB)</label><input name="cv" id="cvInput" type="file" accept=".pdf,.doc,.docx,.txt"><span class="fieldhint">Current CV: ${e(p.cvName || 'None')}. Only the filename will be saved.</span><div id="cvStatus" class="hint"></div></div></form>`, btn('Cancel', 'close-modal') + `<button class="btn primary" type="submit" form="profileForm">Save Candidate Profile</button>`, true) }
+            function applicationDetail(aId) { const a = ownApps().find(a => a.id === aId); if (!a) return toast('Application not found', true); const j = jobOf(a), r = score(a); modal('Application Tracking', `${orgOf(j)?.name} · ${j?.title}`, `<div class="row between wrap"><strong>${e(j?.title)}</strong>${stagepill(a.status)}</div><div class="progress">${stages.map((s, i) => `<span class="${i <= stages.indexOf(a.status) ? 'done' : ''}" title="${s}"></span>`).join('')}</div><div class="profilegrid" style="margin:20px 0">${infobox('Applied on', fmt(a.applied))}${infobox('Matching preview', r.total + '%')}${infobox('Assessment score', a.testScore ? a.testScore + '%' : 'Not taken')}${infobox('CV submitted', a.cvName)}${infobox('Experience', a.experience + ' years')}${infobox('Current stage', a.status)}</div><h3>Skills submitted</h3>${chips(a.skills)}<h3 style="margin-top:20px">Cover note</h3><p class="muted" style="font-size:12px">${e(a.coverNote || 'No cover note provided.')}</p><div class="alert">${I('info', 16)} Stage updates are set by the employer. This local demo does not email candidates.</div>`, btn('Close', 'close-modal')) }
+            function jobModal() { if (me().role !== 'employer') return; const o = myOrg(); if (o.status !== 'Active') return toast('Your workspace is suspended by platform admin', true); modal('Create Job Posting', 'Publish a position to the Candidate Job Portal.', `<form id="jobForm" class="formgrid">${field('Job title', 'title', '', 'text', true, 'placeholder="e.g. React Developer" maxlength="100"')}${field('Department', 'dept', 'Engineering', 'text', true)}${field('Location', 'location', o.location, 'text', true)}<div class="field"><label>Work arrangement *</label><select name="type" required><option>Hybrid</option><option>Remote</option><option>On-site</option></select></div>${field('Salary range', 'salary', 'Negotiable', 'text')}${field('Minimum experience (years)', 'exp', 2, 'number', true, 'min="0" max="50"')}<div class="field full"><label>Required skills (comma-separated) *</label><input name="skills" required placeholder="React, JavaScript, REST API"></div><div class="field full"><label>Job description</label><textarea name="description" maxlength="1700" placeholder="Responsibilities, expectations, team…"></textarea></div><div class="field full"><label>Publishing status</label><select name="status"><option>Open</option><option>Paused</option></select></div></form>`, btn('Cancel', 'close-modal') + `<button class="btn primary" type="submit" form="jobForm">${I('check')} Publish Job</button>`, true) }
+            function candidateDetail(aId) { const a = myApps().find(a => a.id === aId); if (!a) return toast('Applicant not in your company', true); const r = score(a); modal('Candidate Review', `Application for ${jobOf(a)?.title}`, `<div class="row between wrap">${avatar(a.name)}<div class="grow"><h3 style="margin:0">${e(a.name)}</h3><span class="hint">${e(a.email)} · Applied ${fmt(a.applied)}</span></div><strong style="font-size:26px;color:var(--blue)">${r.total}%</strong></div><div class="divider"></div><div class="profilegrid">${infobox('Experience', a.experience + ' years')}${infobox('Location', a.location)}${infobox('Skill test', a.testScore ? a.testScore + '%' : 'Not taken')}${infobox('CV File', a.cvName || 'Not attached')}${infobox('Phone', a.phone)}${infobox('Applied on', fmt(a.applied))}</div><h3 style="margin:19px 0 12px">Candidate skills</h3>${chips(a.skills)}<div class="row wrap" style="margin:16px 0"><span class="pill green">${r.matched.length} matched skills</span><span class="pill orange">${r.missing.length} skills not matched</span></div><h3 style="margin:18px 0 9px">Employer Review</h3><form id="reviewForm" data-app="${e(a.id)}" class="formgrid"><div class="field"><label>Hiring stage</label><select name="status">${stages.map(s => `<option ${a.status === s ? 'selected' : ''}>${e(s)}</option>`).join('')}</select></div><div class="field"><label>Assessment score</label><input name="testScore" type="number" min="0" max="100" value="${Number(a.testScore) || 0}"></div><div class="field full"><label>Private HR notes</label><textarea name="notes" maxlength="1500">${e(a.notes || '')}</textarea></div></form><div class="alert" style="margin-top:16px">${I('info', 16)} Scoring is a demo decision aid. An employer must review each applicant fairly.</div>`, btn('Cancel', 'close-modal') + `<button class="btn primary" form="reviewForm" type="submit">Save Review</button>`, true) }
+            function testScoreModal(aId) { const a = myApps().find(a => a.id === aId); if (!a) return; modal('Update Skill Assessment', a.name + ' · ' + jobOf(a)?.title, `<form id="testForm" data-app="${e(a.id)}"><div class="field"><label>Assessment score (0–100)</label><input name="testScore" type="number" min="0" max="100" value="${Number(a.testScore) || 0}" required></div><p class="foot">The demo uses a manually entered assessment score; it has no external testing engine.</p></form>`, btn('Cancel', 'close-modal') + `<button class="btn primary" type="submit" form="testForm">Save Score</button>`, false) }
+            function interviewModal() { const apps = myApps(); if (!apps.length) return toast('No applicants available', true); modal('Schedule Interview', 'Set the interview date and move the candidate into Interview stage.', `<form id="interviewForm" class="formgrid"><div class="field full"><label>Candidate</label><select name="appId">${apps.map(a => `<option value="${e(a.id)}">${e(a.name)} — ${e(jobOf(a)?.title)}</option>`).join('')}</select></div>${field('Interview date', 'date', today(), 'date', true)}${field('Interview time', 'time', '11:00', 'time', true)}<div class="field full"><label>Interviewer</label><input name="interviewer" value="${e(me().name)}" required></div></form>`, btn('Cancel', 'close-modal') + `<button class="btn primary" form="interviewForm" type="submit">Schedule Interview</button>`) }
+            function weightsModal() { const w = db.weights; modal('Adjust Matching Weights', 'Rule-based scoring; your changes update all candidate rankings.', `<form id="weightsForm" class="weights">${[['skills', 'Required skills'], ['experience', 'Experience'], ['test', 'Skill assessment'], ['profile', 'Profile completeness']].map(([k, l]) => `<div><label>${l}<strong id="weight_${k}">${Number(w[k])}</strong></label><input type="range" min="0" max="100" step="5" name="${k}" value="${Number(w[k])}" data-weight-range="${k}"></div>`).join('')}<p class="hint">Scores are normalized from the total weight. This is not predictive AI or a validated hiring model.</p></form>`, btn('Cancel', 'close-modal') + `<button class="btn primary" type="submit" form="weightsForm">Save Weights</button>`) }
+            function passwordModal() { if (!me()) return; modal('Change Password', 'Update the password saved for your local demo account.', `<form id="passwordForm" class="authform">${field('Current password', 'current', '', 'password', true, 'autocomplete="current-password"')}${field('New password (min 8 characters)', 'newpass', '', 'password', true, 'minlength="8" autocomplete="new-password"')}${field('Confirm new password', 'confirm', '', 'password', true, 'minlength="8" autocomplete="new-password"')}</form><p class="foot">Demo passwords are kept only in your browser. Do not reuse your real passwords.</p>`, btn('Cancel', 'close-modal') + `<button type="submit" form="passwordForm" class="btn primary">Update password</button>`) }
+            function resetModal() { modal('Reset ALL SkillSync demo data?', 'This affects all locally registered demo accounts and workspaces.', `<div class="alert">${I('info', 18)} Reset permanently clears local accounts, added jobs, submitted applications, status changes and other demo records in this browser. Nothing is stored on a server.</div>`, btn('Cancel', 'close-modal') + `<button class="btn danger" data-action="confirm-reset">Reset Demo Data</button>`) }
+            function cvs(input) { const f = input.files?.[0]; if (!f) return { valid: true }; if (!/\.(pdf|doc|docx|txt)$/i.test(f.name)) return { valid: false, message: 'CV must be a PDF, DOC, DOCX or TXT file.' }; if (f.size > 5 * 1024 * 1024) return { valid: false, message: 'CV exceeds the 5 MB demo limit.' }; return { valid: true, name: f.name, size: f.size } }
+            function errorForm(s) { const box = document.getElementById('authErr'); if (box) { box.textContent = s; box.classList.add('show') } else toast(s, true) }
+            async function login(email, password) { const u = db.users.find(u => u.email.toLowerCase() === email.toLowerCase().trim()); if (!u || await hash(password, u.salt) !== u.pass) { errorForm('Incorrect email address or password.'); return } userId = u.id; saveSession(); view = u.role === 'candidate' ? 'jobs' : 'overview'; publicMode = false; search = ''; closeModal(); render(); window.scrollTo(0, 0); toast('Welcome, ' + u.name + '!'); if (pendingJob && u.role === 'candidate') { const j = pendingJob; pendingJob = null; applyModal(j) } }
+            async function signup(o) { const name = o.name?.trim(), email = o.email?.toLowerCase().trim(), role = o.role, pass = o.password; if (!['employer', 'candidate'].includes(role)) return errorForm('Choose a valid account type.'); if (!name || !email || !/^\S+@\S+\.\S+$/.test(email)) return errorForm('Please enter a valid name and email address.'); if (db.users.some(u => u.email.toLowerCase() === email)) return errorForm('This email address is already registered. Please log in.'); if (pass.length < 8) return errorForm('Use a password of at least 8 characters.'); if (pass !== o.confirm) return errorForm('Passwords do not match.'); if (o.accept !== 'on') return errorForm('Please confirm this is a local demo.'); const uid = id('user'), s = salt(); const u = { id: uid, name, email, role, orgId: null, salt: s, pass: await hash(pass, s) }; if (role === 'employer') { if (!o.company?.trim()) return errorForm('Please enter your company name.'); const orgId = id('org'); u.orgId = orgId; db.orgs.push({ id: orgId, name: o.company.trim(), industry: 'Business', location: 'Bangladesh', plan: 'Starter', status: 'Active', ownerId: uid, created: today() }) } else db.profiles[uid] = { headline: '', location: 'Dhaka', phone: '', experience: 0, skills: [], education: '', cvName: '', cvSize: 0 }; db.users.push(u); save(); userId = uid; saveSession(); view = role === 'candidate' ? 'jobs' : 'overview'; publicMode = false; render(); window.scrollTo(0, 0); toast('Your ' + role + ' demo account is ready!'); if (pendingJob && role === 'candidate') { const j = pendingJob; pendingJob = null; applyModal(j) } }
+            function changeStage(appId, stage) { if (!stages.includes(stage)) return; const a = myApps().find(a => a.id === appId); if (!a) return toast('Candidate not found in your workspace', true); a.status = stage; save(); render(); toast(a.name + ' moved to ' + stage) }
+            function downloadCSV() { const jobs = myJobs(), rows = [['Candidate', 'Email', 'Job', 'Stage', 'Experience', 'Skills', 'Assessment', 'Matching Score', 'Applied'], ...myApps().map(a => [a.name, a.email, jobOf(a)?.title, a.status, a.experience, a.skills.join('; '), a.testScore, score(a).total, a.applied])]; const csv = '\ufeff' + rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n'); const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' }); const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'SkillSync_' + String(myOrg()?.name || 'Candidates').replace(/[^\w-]/g, '_') + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 700); toast('Candidates CSV downloaded') }
+            async function doSubmit(form) {
+                const o = Object.fromEntries(new FormData(form).entries()); if (form.id === 'loginForm') return login(String(o.email || ''), String(o.password || '')); if (form.id === 'signupForm') return signup(o);
+                if (!me()) return toast('Please log in first.', true);
+                if (form.id === 'passwordForm') { if (!o.newpass || o.newpass.length < 8) return toast('Use at least 8 characters.', true); if (o.newpass !== o.confirm) return toast('New passwords do not match.', true); if (await hash(String(o.current || ''), me().salt) !== me().pass) return toast('Current password is incorrect.', true); me().salt = salt(); me().pass = await hash(String(o.newpass), me().salt); save(); closeModal(); toast('Password changed for this demo account'); return }
+                if (form.id === 'profileForm' && me().role === 'candidate') { const c = cvs(form.querySelector('[name=cv]')); if (!c.valid) return toast(c.message, true); const skills = String(o.skills || '').split(',').map(x => x.trim()).filter(Boolean); if (!skills.length) return toast('Enter at least one skill.', true); const p = profile(); Object.assign(p, { headline: String(o.headline || '').trim(), location: String(o.location || '').trim(), phone: String(o.phone || '').trim(), education: String(o.education || '').trim(), experience: Math.max(0, Number(o.experience) || 0), skills }); if (c.name) { p.cvName = c.name; p.cvSize = c.size } db.profiles[userId] = p; me().name = String(o.name || me().name).trim(); save(); closeModal(); goto('profile'); toast('Candidate profile updated'); return }
+                if (form.id === 'applyForm' && me().role === 'candidate') { const j = db.jobs.find(j => j.id === form.dataset.job); if (!j || j.status !== 'Open' || orgOf(j)?.status !== 'Active') return toast('Job is no longer open.', true); if (db.apps.some(a => a.userId === userId && a.jobId === j.id)) return toast('Already applied to this position.', true); const c = cvs(form.querySelector('[name=cv]')); if (!c.valid) return toast(c.message, true); if (o.consent !== 'on') return toast('Please accept the demo application consent.', true); const skills = String(o.skills || '').split(',').map(x => x.trim()).filter(Boolean); if (!skills.length) return toast('Add at least one skill.', true); const p = profile(); Object.assign(p, { skills, location: String(o.location || '').trim(), experience: Math.max(0, Number(o.experience) || 0) }); if (c.name) { p.cvName = c.name; p.cvSize = c.size } db.profiles[userId] = p; me().name = String(o.name || me().name).trim(); const a = { id: id('app'), jobId: j.id, userId, name: me().name, email: me().email, status: 'Applied', skills: [...skills], experience: p.experience, testScore: 0, applied: today(), phone: p.phone || '', location: p.location, cvName: p.cvName || '', cvSize: p.cvSize || 0, coverNote: String(o.coverNote || '').trim(), notes: '' }; db.apps.unshift(a); save(); closeModal(); goto('applications'); toast('Application submitted to ' + orgOf(j).name + '!'); return }
+                if (me().role === 'employer' && myOrg()?.status !== 'Active' && ['jobForm', 'reviewForm', 'testForm', 'interviewForm'].includes(form.id)) return toast('Your company workspace is currently suspended.', true);
+                if (form.id === 'jobForm' && me().role === 'employer') { const skills = String(o.skills || '').split(',').map(x => x.trim()).filter(Boolean); if (!o.title?.trim() || !skills.length) return toast('Add a job title and required skills.', true); db.jobs.unshift({ id: id('job'), orgId: me().orgId, title: o.title.trim(), dept: String(o.dept || 'General').trim(), location: String(o.location || 'Bangladesh').trim(), type: o.type, salary: String(o.salary || 'Negotiable').trim(), exp: Math.max(0, Number(o.exp) || 0), skills, status: o.status, description: String(o.description || '').trim(), created: today() }); save(); closeModal(); goto('jobs'); toast('Job posted to Candidate Portal!'); return }
+                if (form.id === 'reviewForm' && me().role === 'employer') { const a = myApps().find(x => x.id === form.dataset.app); if (!a) return toast('Candidate not found.', true); if (!stages.includes(o.status)) return toast('Invalid stage.', true); a.status = o.status; a.testScore = Math.max(0, Math.min(100, Number(o.testScore) || 0)); a.notes = String(o.notes || '').trim(); save(); closeModal(); render(); toast('Candidate review saved'); return }
+                if (form.id === 'testForm' && me().role === 'employer') { const a = myApps().find(x => x.id === form.dataset.app); if (!a) return toast('Candidate not found.', true); a.testScore = Math.max(0, Math.min(100, Number(o.testScore) || 0)); save(); closeModal(); render(); toast('Assessment score updated'); return }
+                if (form.id === 'interviewForm' && me().role === 'employer') { const a = myApps().find(x => x.id === o.appId); if (!a) return toast('Candidate not found.', true); db.interviews.push({ id: id('interview'), appId: a.id, date: o.date, time: o.time, interviewer: String(o.interviewer || me().name).trim(), status: 'Scheduled' }); a.status = 'Interview'; save(); closeModal(); goto('interviews'); toast('Interview scheduled'); return }
+                if (form.id === 'weightsForm' && me().role === 'employer') { const weights = {}; for (const key of ['skills', 'experience', 'test', 'profile']) weights[key] = Math.max(0, Number(o[key]) || 0); if (!Object.values(weights).some(Boolean)) return toast('At least one weight must be above zero.', true); db.weights = weights; save(); closeModal(); render(); toast('Matching weights updated'); return }
+                if (form.id === 'orgForm' && me().role === 'employer') { const org = myOrg(); org.name = String(o.name || org.name).trim(); org.industry = String(o.industry || org.industry).trim(); org.location = String(o.location || org.location).trim(); me().name = String(o.owner || me().name).trim(); save(); render(); toast('Workspace details updated'); return }
+            }
+            async function action(name, key) {
+                switch (name) {
+                    case 'close-modal': closeModal(); return; case 'change-password': mobileNav = false; render(); passwordModal(); return; case 'landing': publicMode = false; authTab = 'login'; render(); return; case 'new-signup': publicMode = false; authTab = 'signup'; signupRole = 'candidate'; render(); return; case 'browse-public': publicMode = true; search = ''; filter = 'all'; render(); return; case 'logout': userId = null; saveSession(); closeModal(); authTab = 'login'; view = 'overview'; search = ''; publicMode = false; render(); toast('Logged out successfully'); return; case 'mobile-nav': mobileNav = !mobileNav; render(); return; case 'close-nav': mobileNav = false; render(); return;
+                    case 'go-jobs': goto('jobs'); return; case 'go-candidates': goto('candidates'); return; case 'go-pipeline': goto('pipeline'); return; case 'go-applications': goto('applications'); return; case 'go-companies': goto('companies'); return;
+                    case 'job-detail': jobDetail(key); return; case 'apply': applyModal(key); return; case 'application-detail': if (me()?.role === 'candidate') applicationDetail(key); return; case 'edit-profile': if (me()?.role === 'candidate') editProfile(); return;
+                    case 'new-job': if (me()?.role === 'employer') jobModal(); return; case 'candidate-detail': if (me()?.role === 'employer') candidateDetail(key); return; case 'test-score': if (me()?.role === 'employer') testScoreModal(key); return; case 'new-interview': if (me()?.role === 'employer') interviewModal(); return; case 'match-weights': if (me()?.role === 'employer') weightsModal(); return; case 'select-match': selectedApp = key; render(); return;
+                    case 'toggle-job': if (me()?.role === 'employer') { const j = myJobs().find(j => j.id === key); if (j) { if (myOrg().status !== 'Active') return toast('Workspace suspended', true); j.status = j.status === 'Open' ? 'Paused' : 'Open'; save(); render(); toast('Job status updated') } } return;
+                    case 'interview-status': if (me()?.role === 'employer') { const i = db.interviews.find(x => x.id === key && myApps().some(a => a.id === x.appId)); if (i) { i.status = i.status === 'Scheduled' ? 'Completed' : 'Scheduled'; save(); render(); toast('Interview status updated') } } return;
+                    case 'toggle-company': if (me()?.role === 'admin') { const o = db.orgs.find(x => x.id === key); if (o) { o.status = o.status === 'Active' ? 'Suspended' : 'Active'; save(); render(); toast(o.name + ' is now ' + o.status) } } return;
+                    case 'export-csv': if (me()?.role === 'employer') downloadCSV(); return;
+                    case 'reset-demo': if (me()?.role === 'admin') resetModal(); return;
+                    case 'confirm-reset': if (me()?.role === 'admin') { localStorage.removeItem(KEY); userId = null; saveSession(); db = null; closeModal(); await init(); authTab = 'login'; toast('Demo data restored'); } return;
+                }
+            }
+            document.addEventListener('click', async ev => { if (ev.target.id === 'modalRoot') { closeModal(); return } const demo = ev.target.closest('[data-demo]'); if (demo) { const ids = { employer: 'u_employer', candidate: 'u_candidate', admin: 'u_admin' }, u = db.users.find(x => x.id === ids[demo.dataset.demo]); if (!u) return; userId = u.id; saveSession(); view = u.role === 'candidate' ? 'jobs' : 'overview'; publicMode = false; render(); window.scrollTo(0, 0); toast('Signed in as ' + u.name); return } const tab = ev.target.closest('[data-auth-tab]'); if (tab) { authTab = tab.dataset.authTab; render(); return } const roleBtn = ev.target.closest('[data-signup-role]'); if (roleBtn) { const form = document.getElementById('signupForm'), values = form ? Object.fromEntries(new FormData(form).entries()) : {}; signupRole = roleBtn.dataset.signupRole; render(); const newForm = document.getElementById('signupForm'); if (newForm) { for (let n of ['name', 'email', 'password', 'confirm']) if (values[n] && newForm.elements[n]) newForm.elements[n].value = values[n] } return } const page = ev.target.closest('[data-page]'); if (page && me()) { goto(page.dataset.page); return } const a = ev.target.closest('[data-action]'); if (a) { ev.preventDefault(); await action(a.dataset.action, a.dataset.id); return } });
+            document.addEventListener('submit', async ev => { const f = ev.target; if (!f.matches('form')) return; ev.preventDefault(); if (f.dataset.submitting === '1') return; f.dataset.submitting = '1'; try { await doSubmit(f) } catch (err) { console.error(err); toast('Something went wrong. Check the demo input.', true) } finally { f.dataset.submitting = '0' } });
+            document.addEventListener('input', ev => { const t = ev.target; if (t.id === 'search') { const v = t.value, pos = t.selectionStart; search = v; render(); const next = document.getElementById('search'); if (next) { next.focus(); try { next.setSelectionRange(pos, pos) } catch { } } } if (t.hasAttribute('data-weight-range')) { const label = document.getElementById('weight_' + t.dataset.weightRange); if (label) label.textContent = t.value } });
+            document.addEventListener('change', ev => { const t = ev.target; if (t.id === 'filter') { filter = t.value; render() } if (t.id === 'matchJob') { selectedJob = t.value; selectedApp = null; render() } if (t.id === 'matchThreshold') { threshold = Number(t.value); render() } if (t.hasAttribute('data-org-plan') && me()?.role === 'admin') { const org = db.orgs.find(o => o.id === t.dataset.orgPlan); if (org) { org.plan = t.value; save(); render(); toast('Company plan updated') } } if (t.id === 'cvInput') { const c = cvs(t); const st = document.getElementById('cvStatus'); if (st) st.textContent = c.valid ? (c.name ? `${c.name} (${Math.round(c.size / 1024)} KB) selected. Only filename will be stored.` : '') : (c.message || ''); if (!c.valid) { toast(c.message, true); t.value = '' } } });
+            document.addEventListener('dragstart', ev => { const card = ev.target.closest('[data-dragid]'); if (card && me()?.role === 'employer') { ev.dataTransfer.setData('text/plain', card.dataset.dragid); ev.dataTransfer.effectAllowed = 'move' } });
+            document.addEventListener('dragover', ev => { const lane = ev.target.closest('[data-dropstage]'); if (lane && me()?.role === 'employer') { ev.preventDefault(); lane.classList.add('over') } });
+            document.addEventListener('dragleave', ev => { const lane = ev.target.closest('[data-dropstage]'); if (lane && !lane.contains(ev.relatedTarget)) lane.classList.remove('over') });
+            document.addEventListener('drop', ev => { const lane = ev.target.closest('[data-dropstage]'); if (lane && me()?.role === 'employer') { ev.preventDefault(); const aid = ev.dataTransfer.getData('text/plain'); if (myOrg().status !== 'Active') return toast('Workspace suspended', true); changeStage(aid, lane.dataset.dropstage) } });
+            document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { closeModal(); if (mobileNav) { mobileNav = false; render() } } });
+            init();
+        })();
+    </script>
+</body>
+
+</html>
